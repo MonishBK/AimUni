@@ -1,6 +1,6 @@
-import React from 'react';
 import { Mail, MessageCircle, Phone, Clock, ArrowRight } from 'lucide-react';
 import './scss/Footer.scss';
+import Logo from "../assets/images/website_logo.png"
 
 export default function Footer() {
   return (
@@ -64,7 +64,7 @@ export default function Footer() {
           <div className="col-lg-3 col-md-6">
             <div className="footer-brand mb-3">
               <span className="brand-badge bg-white text-dark fw-bold px-3 py-2 rounded-3 d-inline-block">
-                AimUni
+                <img src={Logo} alt="animUni" width={150} height={48} />
               </span>
             </div>
             <p className="text-white-50 small mb-1">Beyond admission.</p>

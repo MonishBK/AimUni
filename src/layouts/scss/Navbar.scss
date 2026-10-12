@@ -22,6 +22,12 @@
     font-size: 14px;
     height: 76px;
 
+    .navbar-brand {
+        img{
+            object-fit: contain;
+        }
+    }
+
     .navbar-items{
         a{
             color: #33435e;
