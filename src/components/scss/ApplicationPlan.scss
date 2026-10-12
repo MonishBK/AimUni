@@ -1,0 +1,109 @@
+.application-plan-section {
+  background-color: #e85f4b; // Warm coral orange theme
+
+  .max-width-wrap {
+    max-width: 1180px;
+  }
+
+  .eyebrow-tag {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #f7d391;
+  }
+
+  .section-title {
+    font-size: 62px;
+    letter-spacing: -0.04em;
+    font-family: 'Fraunces', Georgia, serif;
+
+    .navy-text {
+      color: #1d2b44;
+      font-style: italic;
+    }
+  }
+
+  .description-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 460px;
+  }
+
+  .cta-btn {
+    background-color: #1d2b44;
+    color: #ffffff;
+    border: none;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    &:hover {
+      background-color: #152033;
+      color: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(29, 43, 68, 0.3);
+    }
+  }
+
+  /* Card Graphic Container */
+  .card-graphic-wrapper {
+    width: 100%;
+    max-width: 440px;
+
+    /* Tilted Card */
+    .plan-card {
+      background-color: #e6c17b; // Warm yellow/cream card color
+      min-height: 240px;
+      transform: rotate(-6deg);
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: rotate(3deg) scale(1.02);
+      }
+
+      .text-navy {
+        color: #1d2b44;
+      }
+
+      .border-bottom {
+        border-color: rgba(29, 43, 68, 0.15) !important;
+      }
+
+      .card-pill {
+        background-color: rgba(235, 187, 110, 0.7);
+        color: #1d2b44;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+
+      .card-title {
+        font-size: 1.85rem;
+        letter-spacing: -0.03em;
+      }
+    }
+
+    /* Floating Round Green Badge */
+    .floating-badge {
+      position: absolute;
+      bottom: -45px;
+      right: -10px;
+      width: 82px;
+      height: 82px;
+      background-color: #527262; // Sage green badge
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+      z-index: 5;
+      border: 3px solid #ce3e28;
+      animation: floatBadge 3.5s ease-in-out infinite alternate;
+    }
+  }
+}
+
+/* Badge Floating Animation */
+@keyframes floatBadge {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-6px) rotate(-4deg);
+  }
+}

@@ -1,0 +1,125 @@
+.study-fields-section {
+  background-color: #eaf0eb; // Soft sage green background matching screenshot
+
+  .max-width-wrap {
+    max-width: 1180px;
+  }
+
+  .eyebrow-text {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #527262;
+  }
+
+  .main-heading {
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    color: #1d2b44;
+    letter-spacing: -0.04em;
+
+    .coral-highlight-box {
+      background-color: #ef654e; // Coral orange highlight background
+      border-radius: 4px;
+    }
+
+    .coral-text {
+      color: #ef654e;
+      font-style: italic;
+    }
+  }
+
+  .body-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #526078;
+    max-width: 440px;
+  }
+
+  /* Pill Buttons Styling */
+  .pill-btn {
+    border: 1px solid #c0d1c3;
+    background-color: transparent;
+    color: #3b4e3e;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background-color: rgba(82, 114, 98, 0.1);
+      border-color: #527262;
+    }
+
+    &.active {
+      background-color: #527262;
+      border-color: #527262;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(82, 114, 98, 0.25);
+    }
+  }
+
+  /* Right Feature Card */
+  .feature-card {
+    background-color: #1d2b44; // Dark navy theme
+    min-height: 440px;
+
+    .icon-badge {
+      width: 52px;
+      height: 52px;
+      background-color: #ef654e;
+    }
+
+    .border-white-20 {
+      border-color: rgba(255, 255, 255, 0.18) !important;
+    }
+
+    .badge-tag {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .card-headline {
+      letter-spacing: -0.03em;
+      max-width: 480px;
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .card-desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 460px;
+    }
+
+    .card-action-btn {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+      }
+    }
+
+    /* Decorative Circle Shapes */
+    .bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+
+      &.circle-top-right {
+        top: -80px;
+        right: -80px;
+        width: 260px;
+        height: 260px;
+        border: 28px solid rgba(239, 101, 78, 0.15);
+      }
+
+      &.circle-bottom-left {
+        bottom: -100px;
+        left: -10%;
+        width: 280px;
+        height: 280px;
+        border: 34px solid rgba(255, 255, 255, 0.06);
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+@use "./styles/variables" as vars;
+
+.primary-button{
+    font: inherit;
+    font-feature-settings: inherit;
+    letter-spacing: inherit;
+    border-color: #e3ddd3;
+    background-color: #ef654e;
+    color: #fff;
+    font-weight: 700;
+    --tw-shadow: 0 8px 20px var(--tw-shadow-color, rgba(239, 101, 78, .2));
+    padding: 12px;
+    cursor: pointer;
+    transition: transform 0.30s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 2px 5px #f7ccc4;
+        background-color: #ef654e;
+        color: #fff;
+    }
+
+    &:active {
+        transform: translateY(-1px);
+        background-color: #ef654e;
+        color: #fff;
+    }
+}
+
+.secondry-button{
+    font: inherit;
+    font-feature-settings: inherit;
+    letter-spacing: inherit;
+    border-color: #c9bead;
+    background-color: color-mix(in oklab, #f8f4eb 70%, transparent);
+    color: vars.$text-black;
+    font-weight: 700;
+    padding: 12px;
+    cursor: pointer;
+
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+
+    &:hover{
+        border-color: #1d2b44;
+    }
+}

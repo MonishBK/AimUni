@@ -1,0 +1,156 @@
+.destinations-section {
+  background-color: #faf8f2;
+
+  .display-4{
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 4.5rem;
+
+    em{
+        font-weight: 500;
+    }
+  }
+
+  .max-width-wrap {
+    max-width: 1280px; // Slightly widened max-width to accommodate 5 columns nicely
+  }
+
+  .text-coral {
+    color: #e85f4b;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+
+  .text-navy {
+    color: #1d2b44;
+    letter-spacing: -0.04em;
+  }
+
+  .text-sage {
+    color: #527262;
+  }
+
+  .section-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 320px;
+  }
+
+  /* 5-Column CSS Grid */
+  .destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); // 5 Columns total
+    gap: 1.25rem;
+
+    @media (max-width: 1199.98px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (max-width: 991.98px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 575.98px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Destination Card */
+  .destination-card {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 320px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    /* Featured Large Card Spans 2 Columns Wide & 2 Rows Tall */
+    &.card-featured {
+      grid-column: span 2;
+      grid-row: span 2;
+      min-height: 660px;
+
+      .card-title {
+        font-size: 2.8rem;
+      }
+
+      .card-desc {
+        font-size: 1rem;
+        max-width: 380px;
+      }
+
+      @media (max-width: 991.98px) {
+        grid-column: span 2;
+        grid-row: span 1;
+        min-height: 380px;
+      }
+
+      @media (max-width: 575.98px) {
+        grid-column: span 1;
+      }
+    }
+
+    /* Standard Card Typography */
+    .card-title {
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    /* Dark Overlay Gradient */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(20, 30, 48, 0.5) 0%,
+        rgba(20, 30, 48, 0.88) 100%
+      );
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(29, 43, 68, 0.28);
+
+      &::before {
+        background: linear-gradient(
+          to bottom,
+          rgba(20, 30, 48, 0.4) 0%,
+          rgba(20, 30, 48, 0.82) 100%
+        );
+      }
+    }
+
+    .badge-tag {
+      background-color: rgba(255, 255, 255, 0.18);
+      font-size: 8.5px;
+      letter-spacing: 0.1em;
+      backdrop-filter: blur(6px);
+    }
+
+    .feature-badge {
+      font-size: 9.5px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background-color: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(4px);
+    }
+
+    .explore-btn {
+      background: transparent;
+      border: none;
+      font-size: 0.85rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+
+      &:hover {
+        color: #ffb09e !important;
+        transform: translateX(4px);
+      }
+    }
+  }
+}

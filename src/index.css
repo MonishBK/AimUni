@@ -1,0 +1,22 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+}
+
+* {
+    border-color: #e3ddd3;
+}
+
+body { 
+    background-color: #f8f6f1;
+    color: #1d273a;
+    -webkit-font-smoothing: antialiased;
+    font-family: 'DM Sans', sans-serif;
+
+    ::selection{
+        color: #fcfbf8;
+        background-color: #f05d38;
+    }
+}

@@ -1,0 +1,31 @@
+
+import Navbar from '../layouts/Navbar'
+import Hero from '../components/Hero'
+import StartWithADream from '../components/StartWithADream'
+import Destinations from '../components/Destinations'
+import StudyFields from '../components/StudyFields'
+import HowItWorks from '../components/HowItWorks'
+import ApplicationPlan from '../components/ApplicationPlan'
+import Testimonial from '../components/Testimonial'
+import Faqs from '../components/Faqs'
+import Footer from '../layouts/Footer'
+
+const HomePage = () => {
+    return (
+        <>
+        <Navbar/>
+        <Hero />
+        <StartWithADream />
+        <Destinations />
+        <StudyFields />
+        <HowItWorks />
+        <ApplicationPlan />
+        <Testimonial />
+        <Faqs />
+        <Footer />
+        </>
+      
+  )
+}
+
+export default HomePage

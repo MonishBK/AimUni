@@ -1,0 +1,95 @@
+@use "../../styles/variables" as vars;
+
+.top-bar{
+    display: block;
+    padding: 10px 16px;
+    font-size: 11px;
+    color: #f9f5ec;
+    background-color: #1d2b44;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+
+    .animuni-study{
+        color: vars.$secondary-color;
+    }
+}
+
+.navbar{
+    border-bottom: 1px solid #e8e0d2;
+    z-index: 40;
+    color: #1d273a;
+    background-color: color-mix(in oklab, #faf8f2 95%, transparent);
+    font-size: 14px;
+    height: 76px;
+
+    .navbar-items{
+        a{
+            color: #33435e;
+            letter-spacing: inherit;
+            font-weight: 600;
+
+            &:hover{
+                color: #e45e48;
+            }
+        }
+    }
+
+    .right-navbar{
+        a{
+            color: #1f293a;
+            font-size: 14px;
+
+            &:hover{
+                color: #e45e48;
+            }
+
+        }
+
+    }
+
+    .mobile-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    
+    /* Animation transition handling */
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.open {
+      max-height: 450px; /* Adjust according to content height */
+      opacity: 1;
+      visibility: visible;
+      padding-bottom: 1.5rem;
+    }
+
+    .mobile-link {
+        color: #1d273a;
+        transition: color 0.2s ease, padding-left 0.2s ease;
+
+      &:hover {
+        color: #ef654e !important;
+        padding-left: 6px; /* Subtle shift effect on hover */
+      }
+    }
+  }
+
+  button {
+    font: inherit;
+    font-feature-settings: inherit;
+    letter-spacing: inherit;
+    border-color: #e3ddd3;
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  }
+}

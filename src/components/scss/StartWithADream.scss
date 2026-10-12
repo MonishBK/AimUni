@@ -1,0 +1,76 @@
+.start-with-a-dream-section {
+  background-color: #fbf9f4; // Warm off-white background matching design screenshot
+
+  .eyebrow-tag {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #557262; // Sage accent color
+  }
+
+  .section-title {
+    font-size: 62.7px;
+    color: #1d2b44;
+    letter-spacing: -0.04em;
+    font-family: 'Fraunces', Georgia, serif;
+
+    .text-coral {
+      color: #e85f4b;
+      font-style: italic;
+    }
+  }
+
+  .description-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #526078;
+    max-width: 440px;
+  }
+
+  .email-btn {
+    border-color: #d8cebc;
+    color: #3b4e3e;
+    background-color: #f5f1e8;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    &:hover {
+      background-color: #1d2b44;
+      border-color: #1d2b44;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+  }
+
+  /* Card Styles */
+  .dream-card {
+    height: 380px;
+    position: relative;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+
+    &.card-sage {
+      background-color: #e6ede6; // Soft pastel green
+    }
+
+    &.card-peach {
+      background-color: #f7e6dd; // Soft pastel peach/pink
+    }
+
+    .dream-card-img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 767.98px) {
+  .start-with-a-dream-section {
+    .dream-card {
+      height: 260px;
+    }
+  }
+}

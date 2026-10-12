@@ -1,0 +1,81 @@
+.testimonial-section {
+  background-color: #fbf9f4; // Off-white cream background
+
+  .max-width-wrap {
+    max-width: 1180px;
+  }
+
+  .eyebrow-tag {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #527262; // Sage green accent
+  }
+
+  .section-title {
+    font-size: 62.7px;
+    color: #1d2b44;
+    letter-spacing: -0.04em;
+    font-family: 'Fraunces', Georgia, serif;
+
+    .coral-text {
+      color: #ef654e; // Coral orange highlight
+      font-style: italic;
+    }
+  }
+
+  /* Carousel Navigation Buttons */
+  .carousel-control-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #e6ede6;
+    border: 1px solid rgba(82, 114, 98, 0.2);
+    color: #1d2b44;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #527262;
+      color: #ffffff;
+      border-color: #527262;
+    }
+  }
+
+  /* Testimonial Card */
+  .testimonial-card {
+    background-color: #e6ede6; // Soft pastel sage card background
+    min-height: 300px;
+    border: 1px solid rgba(82, 114, 98, 0.15);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+
+    &.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    &.fade-out {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .text-coral {
+      color: #ef654e;
+    }
+
+    .sparkle-icon {
+      fill: #ef654e;
+      stroke: #ef654e;
+    }
+
+    .quote-text {
+      font-size: 30px;
+      color: #1d2b44;
+      letter-spacing: -0.03em;
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .student-tag {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: #687287;
+    }
+  }
+}
