@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import "./scss/Navbar.scss";
+import Logo from "../assets/images/website_logo.jpg"
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -18,7 +19,9 @@ export default function Navbar() {
       
       <header className="navbar sticky-top border-bottom shadow-sm bg-white">
         <div className="container d-flex align-items-center justify-between">
-          <a href="#" className="navbar-brand fw-bold text-dark fs-3 text-decoration-none">AimUni</a>
+          <a href="#" className="navbar-brand fw-bold text-dark fs-3 text-decoration-none">
+            <img src={Logo} alt="aimUni" width={150} height={48}/>
+          </a>
 
           {/* Desktop Nav */}
           <nav className="navbar-items d-none d-lg-flex gap-4 fw-semibold">
