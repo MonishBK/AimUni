@@ -123,8 +123,14 @@ export default function Destinations() {
             <article 
               key={idx}
               className={`destination-card ${dest.cardClass} rounded-4 text-white p-4 d-flex flex-column justify-content-between position-relative overflow-hidden`}
-              style={{ backgroundImage: `url(${dest.image})` }}
             >
+              {/* GPU-Accelerated Smooth Background Zoom */}
+              <div 
+                className="card-bg-image" 
+                style={{ backgroundImage: `url(${dest.image})` }} 
+                aria-hidden="true"
+              />
+
               {/* Content Overlay Top */}
               <div className="position-relative z-2">
                 <span className="badge-tag rounded-pill px-3 py-1 text-uppercase mb-3 d-inline-block">

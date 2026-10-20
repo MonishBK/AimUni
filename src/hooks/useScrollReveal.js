@@ -16,6 +16,15 @@ export function useScrollReveal() {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-revealed');
             observer.unobserve(entry.target);
+
+            // Clear residual stagger delays once entrance finishes
+            if (entry.target.classList.contains('reveal-stagger')) {
+              setTimeout(() => {
+                Array.from(entry.target.children).forEach((child) => {
+                  child.style.transitionDelay = '0s';
+                });
+              }, 1200);
+            }
           }
         });
       },
