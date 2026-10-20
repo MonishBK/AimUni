@@ -5,9 +5,64 @@ import './scss/ConsultationModal.scss';
 const DEFAULT_FORM_DATA = {
   name: '',
   email: '',
+  countryCode: '+91',
+  phone: '',
   interest: 'not_sure',
   studyLevel: 'undergraduate',
 };
+
+const COUNTRY_CODES = [
+  { code: '+91', country: 'India', flag: '🇮🇳' },
+  { code: '+44', country: 'UK', flag: '🇬🇧' },
+  { code: '+1', country: 'USA', flag: '🇺🇸' },
+  { code: '+1-CA', dialCode: '+1', country: 'Canada', flag: '🇨🇦' },
+  { code: '+61', country: 'Australia', flag: '🇦🇺' },
+  { code: '+49', country: 'Germany', flag: '🇩🇪' },
+  { code: '+353', country: 'Ireland', flag: '🇮🇪' },
+  { code: '+33', country: 'France', flag: '🇫🇷' },
+  { code: '+31', country: 'Netherlands', flag: '🇳🇱' },
+  { code: '+971', country: 'UAE', flag: '🇦🇪' },
+  { code: '+65', country: 'Singapore', flag: '🇸🇬' },
+  { code: '+64', country: 'New Zealand', flag: '🇳🇿' },
+  { code: '+48', country: 'Poland', flag: '🇵🇱' },
+  { code: '+420', country: 'Czechia', flag: '🇨🇿' },
+  { code: '+86', country: 'China', flag: '🇨🇳' },
+  { code: '+234', country: 'Nigeria', flag: '🇳🇬' },
+  { code: '+880', country: 'Bangladesh', flag: '🇧🇩' },
+  { code: '+977', country: 'Nepal', flag: '🇳🇵' },
+  { code: '+94', country: 'Sri Lanka', flag: '🇱🇰' },
+  { code: '+92', country: 'Pakistan', flag: '🇵🇰' },
+  { code: '+60', country: 'Malaysia', flag: '🇲🇾' },
+  { code: '+63', country: 'Philippines', flag: '🇵🇭' },
+  { code: '+62', country: 'Indonesia', flag: '🇮🇩' },
+  { code: '+84', country: 'Vietnam', flag: '🇻🇳' },
+  { code: '+82', country: 'South Korea', flag: '🇰🇷' },
+  { code: '+81', country: 'Japan', flag: '🇯🇵' },
+  { code: '+55', country: 'Brazil', flag: '🇧🇷' },
+  { code: '+52', country: 'Mexico', flag: '🇲🇽' },
+  { code: '+27', country: 'South Africa', flag: '🇿🇦' },
+  { code: '+254', country: 'Kenya', flag: '🇰🇪' },
+  { code: '+233', country: 'Ghana', flag: '🇬🇭' },
+  { code: '+966', country: 'Saudi Arabia', flag: '🇸🇦' },
+  { code: '+974', country: 'Qatar', flag: '🇶🇦' },
+  { code: '+968', country: 'Oman', flag: '🇴🇲' },
+  { code: '+965', country: 'Kuwait', flag: '🇰🇼' },
+  { code: '+973', country: 'Bahrain', flag: '🇧🇭' },
+  { code: '+39', country: 'Italy', flag: '🇮🇹' },
+  { code: '+34', country: 'Spain', flag: '🇪🇸' },
+  { code: '+46', country: 'Sweden', flag: '🇸🇪' },
+  { code: '+41', country: 'Switzerland', flag: '🇨🇭' },
+  { code: '+43', country: 'Austria', flag: '🇦🇹' },
+  { code: '+32', country: 'Belgium', flag: '🇧🇪' },
+  { code: '+45', country: 'Denmark', flag: '🇩🇰' },
+  { code: '+47', country: 'Norway', flag: '🇳🇴' },
+  { code: '+358', country: 'Finland', flag: '🇫🇮' },
+  { code: '+351', country: 'Portugal', flag: '🇵🇹' },
+  { code: '+30', country: 'Greece', flag: '🇬🇷' },
+  { code: '+36', country: 'Hungary', flag: '🇭🇺' },
+  { code: '+90', country: 'Turkey', flag: '🇹🇷' },
+  { code: '+20', country: 'Egypt', flag: '🇪🇬' },
+];
 
 const INTEREST_LABELS = {
   not_sure: 'Not sure yet',
@@ -37,6 +92,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
 
   const nameInputRef = useRef(null);
   const emailInputRef = useRef(null);
+  const phoneInputRef = useRef(null);
   const handleRequestCloseRef = useRef(null);
   const showDiscardWarningRef = useRef(false);
 
@@ -51,17 +107,23 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
     const initial = initialData || {};
     const initialInterest = initial.interest || DEFAULT_FORM_DATA.interest;
     const initialStudyLevel = initial.studyLevel || DEFAULT_FORM_DATA.studyLevel;
+    const initialCountryCode = initial.countryCode || DEFAULT_FORM_DATA.countryCode;
     const initialName = (initial.name || '').trim();
     const initialEmail = (initial.email || '').trim();
+    const initialPhone = (initial.phone || '').trim();
 
     const currentName = (formData.name || '').trim();
     const currentEmail = (formData.email || '').trim();
+    const currentPhone = (formData.phone || '').trim();
+    const currentCountryCode = formData.countryCode;
     const currentInterest = formData.interest;
     const currentStudyLevel = formData.studyLevel;
 
     return (
       currentName !== initialName ||
       currentEmail !== initialEmail ||
+      currentPhone !== initialPhone ||
+      currentCountryCode !== initialCountryCode ||
       currentInterest !== initialInterest ||
       currentStudyLevel !== initialStudyLevel
     );
@@ -164,6 +226,20 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
         }
         return '';
       }
+      case 'phone': {
+        const trimmed = (value || '').trim();
+        if (!trimmed) {
+          return 'Please enter your mobile number.';
+        }
+        const cleanNumber = trimmed.replace(/[\s\-()]/g, '');
+        if (!/^\d+$/.test(cleanNumber)) {
+          return 'Please enter numbers only.';
+        }
+        if (cleanNumber.length < 6 || cleanNumber.length > 15) {
+          return 'Please enter a valid mobile number (6 to 15 digits).';
+        }
+        return '';
+      }
       case 'interest': {
         if (!value) {
           return 'Please select an area of interest.';
@@ -235,6 +311,8 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
         nameInputRef.current?.focus();
       } else if (validationErrors.email) {
         emailInputRef.current?.focus();
+      } else if (validationErrors.phone) {
+        phoneInputRef.current?.focus();
       }
       return;
     }
@@ -290,7 +368,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
             <p className="subheading-text">
               Thank you, <strong>{formData.name}</strong>. An AimUni adviser will review your interest in{' '}
               <strong>{INTEREST_LABELS[formData.interest] || formData.interest}</strong> ({STUDY_LEVEL_LABELS[formData.studyLevel] || formData.studyLevel}) and reach out to{' '}
-              <strong>{formData.email}</strong> shortly to schedule your consultation.
+              <strong>{formData.email}</strong> and <strong>{formData.countryCode} {formData.phone}</strong> shortly to schedule your consultation.
             </p>
             <button 
               type="button" 
@@ -361,6 +439,49 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
                   <div className="field-error" id="email-error" role="alert">
                     <AlertCircle size={14} className="error-icon" />
                     <span>{errors.email}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Mobile number with Country Code input */}
+              <div className="mb-3">
+                <label htmlFor="phone" className="form-label">
+                  Mobile number <span className="required-star">*</span>
+                </label>
+                <div className={`phone-input-group ${touched.phone && errors.phone ? 'is-invalid' : ''}`}>
+                  <select
+                    className="form-select country-code-select"
+                    id="countryCode"
+                    name="countryCode"
+                    value={formData.countryCode}
+                    onChange={handleChange}
+                    aria-label="Country calling code"
+                  >
+                    {COUNTRY_CODES.map((item) => (
+                      <option key={`${item.code}-${item.country}`} value={item.dialCode || item.code}>
+                        {item.flag} {item.country} ({item.dialCode || item.code})
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    ref={phoneInputRef}
+                    type="tel"
+                    inputMode="tel"
+                    className={`form-control phone-number-input ${touched.phone && errors.phone ? 'is-invalid' : ''}`}
+                    id="phone"
+                    name="phone"
+                    placeholder="98765 43210"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    aria-invalid={touched.phone && !!errors.phone}
+                    aria-describedby={touched.phone && errors.phone ? "phone-error" : undefined}
+                  />
+                </div>
+                {touched.phone && errors.phone && (
+                  <div className="field-error" id="phone-error" role="alert">
+                    <AlertCircle size={14} className="error-icon" />
+                    <span>{errors.phone}</span>
                   </div>
                 )}
               </div>
