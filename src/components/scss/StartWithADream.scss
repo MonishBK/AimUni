@@ -1,5 +1,6 @@
 .start-with-a-dream-section {
   background-color: #fbf9f4;
+  overflow: hidden;
 
   .eyebrow-tag {
     font-size: 11px;
@@ -8,9 +9,10 @@
   }
 
   .section-title {
-    font-size: 62.7px;
+    font-size: clamp(2.3rem, 6.5vw, 62.7px);
     color: #1d2b44;
     letter-spacing: -0.04em;
+    word-break: break-word;
     font-family: 'Fraunces', Georgia, serif;
 
     .text-coral {
@@ -92,11 +94,21 @@
 @media (max-width: 767.98px) {
   .start-with-a-dream-section {
     .section-title {
-      font-size: 42px;
+      font-size: clamp(2.3rem, 6.5vw, 42px);
     }
 
     .dream-card {
-      height: 260px;
+      height: auto;
+      min-height: 240px;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+
+      .dream-card-img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
     }
   }
 }

@@ -1,6 +1,7 @@
 .faqs-section {
   background-color: #f2ecdf;
   padding: 128px 0px;
+  overflow: hidden;
 
   .max-width-wrap {
     max-width: 1180px;
@@ -13,9 +14,10 @@
   }
 
   .section-title {
-    font-size: 62.7px;
+    font-size: clamp(2.3rem, 6.5vw, 62.7px);
     color: #1d2b44;
     letter-spacing: -0.04em;
+    word-break: break-word;
     font-family: 'Fraunces', Georgia, serif;
 
     .green-text {

@@ -15,8 +15,12 @@
 }
 
 .navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
   border-bottom: 1px solid #e8e0d2;
-  z-index: 1000;
+  z-index: 1020;
   color: #1d273a;
   background-color: rgba(250, 248, 242, 0.95);
   backdrop-filter: blur(10px);

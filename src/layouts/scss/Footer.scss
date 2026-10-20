@@ -1,5 +1,6 @@
 .footer-section {
   background-color: #1d2b44;
+  overflow: hidden;
 
   .max-width-wrap {
     max-width: 1180px;
@@ -26,8 +27,9 @@
     }
 
     .cta-headline {
-      font-size: 72px;
+      font-size: clamp(2.3rem, 6.5vw, 72px);
       letter-spacing: -0.04em;
+      word-break: break-word;
       font-family: 'Fraunces', Georgia, serif;
 
       .gold-text {

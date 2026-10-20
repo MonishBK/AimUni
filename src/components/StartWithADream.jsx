@@ -35,10 +35,10 @@ export default function StartWithADream() {
 
           {/* Right Column: Cards with Images */}
           <div className="col-lg-7">
-            <div className="row g-4 reveal-stagger">
+            <div className="row g-4 reveal-stagger flex-column flex-md-row">
               
               {/* Sage Green Card */}
-              <div className="col-6">
+              <div className="col-12 col-md-6">
                 <div className="dream-card card-sage rounded-4 overflow-hidden d-flex align-items-center justify-content-center text-center">
                   <img 
                     src={StudentImagination1}
@@ -49,7 +49,7 @@ export default function StartWithADream() {
               </div>
 
               {/* Peach / Pink Card */}
-              <div className="col-6">
+              <div className="col-12 col-md-6">
                 <div className="dream-card card-peach rounded-4 overflow-hidden d-flex align-items-center justify-content-center text-center">
                   <img 
                     src={StudentImagination}

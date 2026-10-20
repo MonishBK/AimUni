@@ -17,14 +17,16 @@ const HomePage = () => {
   return (
     <>
       <Navbar />
-      <Hero />
-      <StartWithADream />
-      <Destinations />
-      <StudyFields />
-      <HowItWorks />
-      <ApplicationPlan />
-      <Testimonial />
-      <Faqs />
+      <main>
+        <Hero />
+        <StartWithADream />
+        <Destinations />
+        <StudyFields />
+        <HowItWorks />
+        <ApplicationPlan />
+        <Testimonial />
+        <Faqs />
+      </main>
       <Footer />
     </>
   );
