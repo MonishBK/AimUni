@@ -145,6 +145,11 @@ html {
       transition-delay: #{$i * 0.08}s;
     }
   }
+
+  /* Once hovered, reset transition-delay to 0s immediately so hover response is instant */
+  &.is-revealed > *:hover {
+    transition-delay: 0s !important;
+  }
 }
 
 /* Accessibility: respect users requesting reduced motion */
