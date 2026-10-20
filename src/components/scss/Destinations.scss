@@ -1,9 +1,11 @@
 .destinations-section {
   background-color: #faf8f2;
+  overflow: hidden;
 
   .display-4 {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 4.5rem;
+    font-size: clamp(2.4rem, 6.5vw, 4.5rem);
+    word-break: break-word;
 
     em {
       font-weight: 500;

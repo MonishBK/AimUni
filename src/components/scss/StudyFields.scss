@@ -1,5 +1,6 @@
 .study-fields-section {
   background-color: #eaf0eb;
+  overflow: hidden;
 
   .max-width-wrap {
     max-width: 1180px;
@@ -12,9 +13,10 @@
   }
 
   .main-heading {
-    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-size: clamp(2.3rem, 5.5vw, 4.2rem);
     color: #1d2b44;
     letter-spacing: -0.04em;
+    word-break: break-word;
     font-family: 'Fraunces', Georgia, serif;
 
     .coral-text {

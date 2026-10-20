@@ -5,9 +5,7 @@ import "./App.scss";
 export default function App() {
   return (
     <ConsultationModalProvider>
-      <main>
-        <HomePage />
-      </main>
+      <HomePage />
     </ConsultationModalProvider>
   );
 }

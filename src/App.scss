@@ -1,7 +1,15 @@
 @use "./styles/variables" as vars;
 
-html {
+html,
+body {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+main {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* ==========================================================================
@@ -106,9 +114,17 @@ html {
               transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 
+  @media (max-width: 767.98px) {
+    transform: translateY(24px);
+  }
+
   &.is-revealed {
     opacity: 1;
     transform: translateX(0);
+
+    @media (max-width: 767.98px) {
+      transform: translateY(0);
+    }
   }
 }
 
@@ -119,9 +135,17 @@ html {
               transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 
+  @media (max-width: 767.98px) {
+    transform: translateY(24px);
+  }
+
   &.is-revealed {
     opacity: 1;
     transform: translateX(0);
+
+    @media (max-width: 767.98px) {
+      transform: translateY(0);
+    }
   }
 }
 

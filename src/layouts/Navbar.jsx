@@ -34,7 +34,7 @@ export default function Navbar() {
       </div>
       
       <header className={`navbar sticky-top border-bottom ${scrolled ? 'navbar-scrolled' : ''}`}>
-        <div className="container d-flex align-items-center justify-between">
+        <div className="container d-flex align-items-center justify-content-between">
           <a href="#" className="navbar-brand fw-bold text-dark fs-3 text-decoration-none">
             <img src={Logo} alt="aimUni" width={150} height={48}/>
           </a>
