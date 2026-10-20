@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
-import { AlertCircle, CheckCircle2, ArrowRight, Loader2, X } from 'lucide-react';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { AlertCircle, AlertTriangle, CheckCircle2, ArrowRight, Loader2, X } from 'lucide-react';
 import './scss/ConsultationModal.scss';
 
 const DEFAULT_FORM_DATA = {
@@ -33,9 +33,60 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
   const [touched, setTouched] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [showDiscardWarning, setShowDiscardWarning] = useState(false);
 
   const nameInputRef = useRef(null);
   const emailInputRef = useRef(null);
+  const handleRequestCloseRef = useRef(null);
+  const showDiscardWarningRef = useRef(false);
+
+  // Keep warning visibility in sync with ref for event listeners
+  useEffect(() => {
+    showDiscardWarningRef.current = showDiscardWarning;
+  }, [showDiscardWarning]);
+
+  // Check if user has entered any unsubmitted changes
+  const isFormDirty = useCallback(() => {
+    if (isSubmitted) return false;
+    const initial = initialData || {};
+    const initialInterest = initial.interest || DEFAULT_FORM_DATA.interest;
+    const initialStudyLevel = initial.studyLevel || DEFAULT_FORM_DATA.studyLevel;
+    const initialName = (initial.name || '').trim();
+    const initialEmail = (initial.email || '').trim();
+
+    const currentName = (formData.name || '').trim();
+    const currentEmail = (formData.email || '').trim();
+    const currentInterest = formData.interest;
+    const currentStudyLevel = formData.studyLevel;
+
+    return (
+      currentName !== initialName ||
+      currentEmail !== initialEmail ||
+      currentInterest !== initialInterest ||
+      currentStudyLevel !== initialStudyLevel
+    );
+  }, [formData, isSubmitted, initialData]);
+
+  const handleRequestClose = useCallback(() => {
+    if (!isSubmitted && isFormDirty()) {
+      setShowDiscardWarning(true);
+      return;
+    }
+    onClose?.();
+  }, [isSubmitted, isFormDirty, onClose]);
+
+  const handleKeepEditing = () => {
+    setShowDiscardWarning(false);
+  };
+
+  const handleConfirmDiscard = () => {
+    setShowDiscardWarning(false);
+    onClose?.();
+  };
+
+  useEffect(() => {
+    handleRequestCloseRef.current = handleRequestClose;
+  }, [handleRequestClose]);
 
   // Auto-focus name field on mount
   useEffect(() => {
@@ -44,6 +95,21 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
     }, 150);
     return () => clearTimeout(timer);
   }, []);
+
+  // Browser reload / tab close warning if form is dirty
+  useEffect(() => {
+    const handleBeforeUnload = (e) => {
+      if (!isSubmitted && isFormDirty()) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, [isSubmitted, isFormDirty]);
 
   // Lock background scrolling and handle Escape key
   useEffect(() => {
@@ -54,7 +120,11 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        onClose?.();
+        if (showDiscardWarningRef.current) {
+          setShowDiscardWarning(false);
+        } else {
+          handleRequestCloseRef.current?.();
+        }
       }
     };
 
@@ -64,7 +134,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -183,12 +253,6 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
     }
   };
 
-  const handleOverlayClick = (e) => {
-    if (e.target === e.currentTarget) {
-      onClose?.();
-    }
-  };
-
   const handleDone = () => {
     onClose?.();
   };
@@ -196,7 +260,6 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
   return (
     <div 
       className="consultation-modal-overlay" 
-      onClick={handleOverlayClick}
       role="dialog"
       aria-modal="true"
       aria-labelledby="consultation-modal-title"
@@ -209,7 +272,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
         <button 
           type="button" 
           className="close-button" 
-          onClick={onClose} 
+          onClick={handleRequestClose} 
           aria-label="Close"
         >
           <X size={20} />
@@ -382,6 +445,49 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
           </>
         )}
       </div>
+
+      {/* Warning Confirmation Modal */}
+      {showDiscardWarning && (
+        <div 
+          className="discard-warning-backdrop"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="discard-warning-title"
+          aria-describedby="discard-warning-desc"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="discard-warning-card text-center shadow-lg">
+            <div className="warning-icon-wrapper mb-3">
+              <AlertTriangle size={30} className="warning-icon" />
+            </div>
+
+            <h3 id="discard-warning-title" className="warning-title">
+              Unsaved changes
+            </h3>
+
+            <p id="discard-warning-desc" className="warning-desc">
+              Your consultation request has not been submitted yet. If you close now, your entered details will be lost.
+            </p>
+
+            <div className="warning-actions d-flex flex-column flex-sm-row gap-2 justify-content-center">
+              <button 
+                type="button" 
+                className="btn btn-keep-editing"
+                onClick={handleKeepEditing}
+              >
+                Keep editing
+              </button>
+              <button 
+                type="button" 
+                className="btn btn-discard-close"
+                onClick={handleConfirmDiscard}
+              >
+                Discard & close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
