@@ -1,15 +1,16 @@
-import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import './scss/ApplicationPlan.scss';
+import { useConsultationModal } from '../context/useConsultationModal';
 
 export default function ApplicationPlan() {
+  const { openModal } = useConsultationModal();
   return (
     <section id="scholarships" className="application-plan-section py-5 py-md-6">
       <div className="container py-4 max-width-wrap mx-auto">
         <div className="row align-items-center gx-5 gy-5">
           
           {/* Left Column: Heading & Text */}
-          <div className="col-lg-7">
+          <div className="col-lg-7 reveal-on-scroll">
             <span className="eyebrow-tag text-uppercase fw-bold d-block mb-3">
               Make your next step clearer
             </span>
@@ -23,16 +24,17 @@ export default function ApplicationPlan() {
               Scholarships, funding routes and honest budgeting are part of the conversation from day one. We help you compare the full picture before you apply.
             </p>
 
-            <a 
-              href="mailto:infoaimuni@gmail.com" 
+            <button 
+              type="button"
+              onClick={() => openModal()}
               className="btn rounded-pill px-4 py-3 fw-bold d-inline-flex align-items-center gap-2 cta-btn"
             >
               Ask about your application <ArrowRight size={16} />
-            </a>
+            </button>
           </div>
 
           {/* Right Column: Tilted Application Card Graphic */}
-          <div className="col-lg-5 d-flex justify-content-center">
+          <div className="col-lg-5 d-flex justify-content-center reveal-on-scroll">
             <div className="card-graphic-wrapper position-relative">
               
               {/* Tilted Yellow Plan Card */}

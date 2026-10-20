@@ -1,14 +1,16 @@
 import { Mail, MessageCircle, Phone, Clock, ArrowRight } from 'lucide-react';
 import './scss/Footer.scss';
 import Logo from "../assets/images/website_logo.png"
+import { useConsultationModal } from '../context/useConsultationModal';
 
 export default function Footer() {
+  const { openModal } = useConsultationModal();
   return (
     <footer className="footer-section pt-5 pb-4 text-white">
       <div className="container max-width-wrap mx-auto">
         
 {/* Pre-Footer CTA Card */}
-<div className="pre-footer-card rounded-5 p-4 p-md-5 mb-5 position-relative overflow-hidden">
+<div className="pre-footer-card rounded-5 p-4 p-md-5 mb-5 position-relative overflow-hidden reveal-on-scroll">
   {/* Background Decorative Rings */}
   <div className="cta-circle-ring"></div>
 
@@ -44,12 +46,13 @@ export default function Footer() {
 
     {/* Align column content to bottom-right on desktop */}
     <div className="col-lg-4 text-lg-end d-flex justify-content-lg-end align-items-end">
-      <a 
-        href="mailto:infoaimuni@gmail.com" 
+      <button 
+        type="button"
+        onClick={() => openModal()}
         className="btn btn-danger rounded-pill px-4 py-3 fw-bold d-inline-flex align-items-center gap-2 consultation-btn"
       >
         Book your free consultation <ArrowRight size={17} />
-      </a>
+      </button>
     </div>
   </div>
 </div>
@@ -58,7 +61,7 @@ export default function Footer() {
         <hr className="border-secondary opacity-25 my-5" />
 
         {/* Main Footer Column Grid */}
-        <div className="row gy-4 mb-5">
+        <div className="row gy-4 mb-5 reveal-stagger">
           
           {/* Col 1: Brand / Slogan */}
           <div className="col-lg-3 col-md-6">

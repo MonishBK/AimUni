@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { Mail, ArrowRight } from 'lucide-react';
 import './scss/StudyFields.scss';
+import { useConsultationModal } from '../context/useConsultationModal';
+
+const FIELD_TO_INTEREST = {
+  business: 'business',
+  computing: 'engineering',
+  engineering: 'engineering',
+  health: 'science',
+};
 
 
 const studyFieldsData = [
@@ -44,6 +52,7 @@ const studyFieldsData = [
 
 export default function StudyFields() {
   const [activeTab, setActiveTab] = useState(studyFieldsData[0]);
+  const { openModal } = useConsultationModal();
 
   return (
     <section id="fields" className="study-fields-section py-5 py-md-6">
@@ -51,7 +60,7 @@ export default function StudyFields() {
         <div className="row align-items-center gx-5 gy-5">
           
           {/* Left Column: Heading & Subject Pills */}
-          <div className="col-lg-5">
+          <div className="col-lg-5 reveal-on-scroll">
             <span className="eyebrow-text text-uppercase fw-bold d-block mb-3">
               Make a smart subject choice
             </span>
@@ -83,7 +92,7 @@ export default function StudyFields() {
           </div>
 
           {/* Right Column: Dark Navy Feature Card */}
-          <div className="col-lg-7">
+          <div className="col-lg-7 reveal-on-scroll">
             <div className="feature-card rounded-5 p-4 p-md-5 text-white position-relative overflow-hidden shadow-lg">
               
               {/* Background Geometric Circles */}
@@ -116,6 +125,7 @@ export default function StudyFields() {
 
                 <button 
                   type="button" 
+                  onClick={() => openModal({ interest: FIELD_TO_INTEREST[activeTab.id] || 'not_sure' })}
                   className="btn btn-light rounded-pill px-4 py-3 fw-bold text-dark d-inline-flex align-items-center gap-2 card-action-btn"
                 >
                   {activeTab.buttonText} <ArrowRight size={16} />

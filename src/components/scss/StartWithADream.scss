@@ -1,10 +1,10 @@
 .start-with-a-dream-section {
-  background-color: #fbf9f4; // Warm off-white background matching design screenshot
+  background-color: #fbf9f4;
 
   .eyebrow-tag {
     font-size: 11px;
     letter-spacing: 0.14em;
-    color: #557262; // Sage accent color
+    color: #557262;
   }
 
   .section-title {
@@ -30,13 +30,26 @@
     border-color: #d8cebc;
     color: #3b4e3e;
     background-color: #f5f1e8;
-    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+    svg {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
     &:hover {
       background-color: #1d2b44;
       border-color: #1d2b44;
       color: #ffffff;
-      transform: translateY(-2px);
+      transform: translateY(-2.5px);
+      box-shadow: 0 8px 18px rgba(29, 43, 68, 0.18);
+
+      svg {
+        transform: translateX(4px);
+      }
+    }
+
+    &:active {
+      transform: translateY(0);
     }
   }
 
@@ -44,24 +57,33 @@
   .dream-card {
     height: 380px;
     position: relative;
-    transition: transform 0.3s ease;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
 
     &:hover {
-      transform: translateY(-4px);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px -10px rgba(29, 43, 68, 0.16);
+
+      .dream-card-img {
+        transform: scale(1.06);
+      }
     }
 
     &.card-sage {
-      background-color: #e6ede6; // Soft pastel green
+      background-color: #e6ede6;
     }
 
     &.card-peach {
-      background-color: #f7e6dd; // Soft pastel peach/pink
+      background-color: #f7e6dd;
     }
 
     .dream-card-img {
       height: 100%;
       width: 100%;
-      object-fit:fill;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
   }
 }
@@ -69,6 +91,10 @@
 /* Mobile responsiveness */
 @media (max-width: 767.98px) {
   .start-with-a-dream-section {
+    .section-title {
+      font-size: 42px;
+    }
+
     .dream-card {
       height: 260px;
     }

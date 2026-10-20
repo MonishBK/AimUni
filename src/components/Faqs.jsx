@@ -58,7 +58,7 @@ export default function Faqs() {
         <div className="row gx-5 gy-5">
           
           {/* Left Column: Heading */}
-          <div className="col-lg-5">
+          <div className="col-lg-5 reveal-on-scroll">
             <span className="eyebrow-tag text-uppercase fw-bold d-block mb-3">
               Questions welcome
             </span>
@@ -74,7 +74,7 @@ export default function Faqs() {
           </div>
 
           {/* Right Column: Custom Accordion FAQs */}
-          <div className="col-lg-7">
+          <div className="col-lg-7 reveal-on-scroll">
             <div className="faq-list border-top border-bottom">
               {faqsData.map((faq) => {
                 const isOpen = openId === faq.id;
