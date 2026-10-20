@@ -1,48 +1,189 @@
 @use "./styles/variables" as vars;
 
-.primary-button{
-    font: inherit;
-    font-feature-settings: inherit;
-    letter-spacing: inherit;
-    border-color: #e3ddd3;
-    background-color: #ef654e;
-    color: #fff;
-    font-weight: 700;
-    --tw-shadow: 0 8px 20px var(--tw-shadow-color, rgba(239, 101, 78, .2));
-    padding: 12px;
-    cursor: pointer;
-    transition: transform 0.30s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-
-    &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 2px 5px #f7ccc4;
-        background-color: #ef654e;
-        color: #fff;
-    }
-
-    &:active {
-        transform: translateY(-1px);
-        background-color: #ef654e;
-        color: #fff;
-    }
+html,
+body {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
-.secondry-button{
-    font: inherit;
-    font-feature-settings: inherit;
-    letter-spacing: inherit;
-    border-color: #c9bead;
-    background-color: color-mix(in oklab, #f8f4eb 70%, transparent);
-    color: vars.$text-black;
-    font-weight: 700;
-    padding: 12px;
-    cursor: pointer;
+main {
+  overflow-x: clip;
+  max-width: 100%;
+}
 
-    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
+/* ==========================================================================
+   Primary & Secondary Buttons with Refined Hover Micro-Interactions
+   ========================================================================== */
 
-    &:hover{
-        border-color: #1d2b44;
+.primary-button {
+  font: inherit;
+  font-feature-settings: inherit;
+  letter-spacing: inherit;
+  border-color: #e3ddd3;
+  background-color: #ef654e;
+  color: #fff;
+  font-weight: 700;
+  padding: 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 0.25s ease;
+
+  svg {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:hover {
+    transform: translateY(-2.5px);
+    box-shadow: 0 10px 24px -2px rgba(239, 101, 78, 0.4);
+    background-color: #e85f4b;
+    color: #fff;
+
+    svg {
+      transform: translateX(4px);
     }
+  }
+
+  &:active {
+    transform: translateY(-0.5px) scale(0.99);
+    box-shadow: 0 4px 12px rgba(239, 101, 78, 0.3);
+    background-color: #e85f4b;
+    color: #fff;
+  }
+}
+
+.secondry-button {
+  font: inherit;
+  font-feature-settings: inherit;
+  letter-spacing: inherit;
+  border-color: #c9bead;
+  background-color: color-mix(in oklab, #f8f4eb 70%, transparent);
+  color: vars.$text-black;
+  font-weight: 700;
+  padding: 12px;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.25s ease, 
+              background-color 0.25s ease;
+
+  svg {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:hover {
+    border-color: #1d2b44;
+    background-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(29, 43, 68, 0.12);
+
+    svg {
+      transform: translateX(3px) translateY(1px);
+    }
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.99);
+  }
+}
+
+/* ==========================================================================
+   Classy & Professional Scroll Reveal Animations
+   ========================================================================== */
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+
+  &.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+
+  @media (max-width: 767.98px) {
+    transform: translateY(24px);
+  }
+
+  &.is-revealed {
+    opacity: 1;
+    transform: translateX(0);
+
+    @media (max-width: 767.98px) {
+      transform: translateY(0);
+    }
+  }
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+
+  @media (max-width: 767.98px) {
+    transform: translateY(24px);
+  }
+
+  &.is-revealed {
+    opacity: 1;
+    transform: translateX(0);
+
+    @media (max-width: 767.98px) {
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Staggered Children for Grids and Lists */
+.reveal-stagger {
+  > * {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  &.is-revealed > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @for $i from 1 through 12 {
+    &.is-revealed > *:nth-child(#{$i}) {
+      transition-delay: #{$i * 0.08}s;
+    }
+  }
+
+  /* Once hovered, reset transition-delay to 0s immediately so hover response is instant */
+  &.is-revealed > *:hover {
+    transition-delay: 0s !important;
+  }
+}
+
+/* Accessibility: respect users requesting reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-left,
+  .reveal-right,
+  .reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

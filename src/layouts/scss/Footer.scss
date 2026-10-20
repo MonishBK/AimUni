@@ -1,5 +1,6 @@
 .footer-section {
-  background-color: #1d2b44; // Deep dark navy theme background
+  background-color: #1d2b44;
+  overflow: hidden;
 
   .max-width-wrap {
     max-width: 1180px;
@@ -7,18 +8,28 @@
 
   /* Pre-Footer Card Styling */
   .pre-footer-card {
-    background-color: #273754; // Slightly lighter navy card
+    background-color: #273754;
     border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+
+    &:hover {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+
+      .cta-circle-ring {
+        transform: scale(1.06) rotate(6deg);
+      }
+    }
 
     .eyebrow-tag {
       font-size: 10px;
       letter-spacing: 0.14em;
-      color: #f1c579; // Gold yellow accent
+      color: #f1c579;
     }
 
     .cta-headline {
-      font-size: 72px;
+      font-size: clamp(2.3rem, 6.5vw, 72px);
       letter-spacing: -0.04em;
+      word-break: break-word;
       font-family: 'Fraunces', Georgia, serif;
 
       .gold-text {
@@ -32,10 +43,11 @@
     }
 
     .contact-inline a {
-      transition: color 0.2s ease;
+      transition: color 0.25s ease, transform 0.25s ease;
 
       &:hover {
         color: #ffffff !important;
+        transform: translateY(-2px);
       }
     }
 
@@ -43,12 +55,24 @@
       background-color: #ef654e;
       border: none;
       padding: 14px 28px;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.2s ease;
+
+      svg {
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
 
       &:hover {
         background-color: #e85f4b;
         transform: translateY(-3px);
-        box-shadow: 0 10px 22px rgba(239, 101, 78, 0.35);
+        box-shadow: 0 12px 28px rgba(239, 101, 78, 0.42);
+
+        svg {
+          transform: translateX(4px);
+        }
+      }
+
+      &:active {
+        transform: translateY(0);
       }
     }
 
@@ -59,10 +83,17 @@
       right: -80px;
       width: 320px;
       height: 320px;
-      border: 35px solid rgba(82, 114, 98, 0.25); // Sage transparent circle
+      border: 35px solid rgba(82, 114, 98, 0.25);
       border-radius: 50%;
       pointer-events: none;
       z-index: 1;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: slowRingRotate 18s linear infinite;
+    }
+
+    @keyframes slowRingRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
   }
 
@@ -74,21 +105,47 @@
   }
 
   .footer-links a {
-    transition: color 0.2s ease, padding-left 0.2s ease;
+    transition: color 0.25s ease, padding-left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-block;
 
     &:hover {
       color: #ffffff !important;
-      padding-left: 4px;
+      padding-left: 6px;
     }
   }
 
   .get-in-touch-info {
     line-height: 1.7;
+
+    a {
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+
+      &:hover {
+        color: #ffffff !important;
+        transform: translateX(3px);
+      }
+    }
   }
 
-  .footer-brand{
-    img{
-        object-fit: contain;
+  .footer-brand {
+    img {
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.04);
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .footer-section {
+    .pre-footer-card {
+      .cta-headline {
+        font-size: 44px;
+      }
     }
   }
 }

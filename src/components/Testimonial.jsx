@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 import './scss/Testimonial.scss';
 
@@ -29,29 +29,29 @@ export default function Testimonial() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
+  const handleNext = useCallback(() => {
+    setIsAnimating(true);
+    setTimeout(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonialsData.length);
+      setIsAnimating(false);
+    }, 250); // Matches CSS transition duration
+  }, []);
+
+  const handlePrev = useCallback(() => {
+    setIsAnimating(true);
+    setTimeout(() => {
+      setCurrentIndex((prevIndex) => (prevIndex - 1 + testimonialsData.length) % testimonialsData.length);
+      setIsAnimating(false);
+    }, 250);
+  }, []);
+
   // Auto-slide every 5 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       handleNext();
     }, 5000);
     return () => clearInterval(timer);
-  }, [currentIndex]);
-
-  const handleNext = () => {
-    setIsAnimating(true);
-    setTimeout(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonialsData.length);
-      setIsAnimating(false);
-    }, 250); // Matches CSS transition duration
-  };
-
-  const handlePrev = () => {
-    setIsAnimating(true);
-    setTimeout(() => {
-      setCurrentIndex((prevIndex) => (prevIndex - 1 + testimonialsData.length) % testimonialsData.length);
-      setIsAnimating(false);
-    }, 250);
-  };
+  }, [handleNext]);
 
   const current = testimonialsData[currentIndex];
 
@@ -61,7 +61,7 @@ export default function Testimonial() {
         <div className="row align-items-center gx-5 gy-5">
           
           {/* Left Column: Heading */}
-          <div className="col-lg-5">
+          <div className="col-lg-5 reveal-on-scroll">
             <span className="eyebrow-tag text-uppercase fw-bold d-block mb-3">
               The human bit matters
             </span>
@@ -97,7 +97,7 @@ export default function Testimonial() {
           </div>
 
           {/* Right Column: Sage Testimonial Card with Animation */}
-          <div className="col-lg-7">
+          <div className="col-lg-7 reveal-on-scroll">
             <div className={`testimonial-card rounded-5 p-4 p-md-5 d-flex flex-column justify-content-between ${isAnimating ? 'fade-out' : 'fade-in'}`}>
               
               {/* Sparkles / Star Rating Icons */}

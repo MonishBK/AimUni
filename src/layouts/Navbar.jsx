@@ -1,13 +1,29 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import "./scss/Navbar.scss";
-import Logo from "../assets/images/website_logo.jpg"
+import Logo from "../assets/images/website_logo.jpg";
+import { useConsultationModal } from '../context/useConsultationModal';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { openModal } = useConsultationModal();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleLinkClick = () => {
     setMobileMenuOpen(false);
+  };
+
+  const handleBookCall = () => {
+    setMobileMenuOpen(false);
+    openModal();
   };
 
   return (
@@ -17,8 +33,8 @@ export default function Navbar() {
         <span className="mx-2 opacity-50">·</span>Personal support from your first question to your first day abroad.
       </div>
       
-      <header className="navbar sticky-top border-bottom shadow-sm bg-white">
-        <div className="container d-flex align-items-center justify-between">
+      <header className={`navbar sticky-top border-bottom ${scrolled ? 'navbar-scrolled' : ''}`}>
+        <div className="container d-flex align-items-center justify-content-between">
           <a href="#" className="navbar-brand fw-bold text-dark fs-3 text-decoration-none">
             <img src={Logo} alt="aimUni" width={150} height={48}/>
           </a>
@@ -35,7 +51,7 @@ export default function Navbar() {
           {/* Desktop Right Actions */}
           <div className="right-navbar d-none d-lg-flex align-items-center gap-3">
             <a href="mailto:infoaimuni@gmail.com" className="text-decoration-none fw-semibold small text-dark">Talk to an adviser</a>
-            <button type="button" className="btn primary-button rounded-pill px-3">Book a free call</button>
+            <button type="button" className="btn primary-button rounded-pill px-3" onClick={() => openModal()}>Book a free call</button>
           </div>
 
           {/* Mobile Hamburger Toggle Button */}
@@ -61,7 +77,7 @@ export default function Navbar() {
             <hr className="my-2 text-muted" />
 
             <a href="mailto:infoaimuni@gmail.com" onClick={handleLinkClick} className="text-decoration-none fw-semibold text-secondary">Talk to an adviser</a>
-            <button type="button" className="btn btn-danger rounded-pill py-2 w-100 mt-1">Book a free call</button>
+            <button type="button" className="btn btn-danger rounded-pill py-2 w-100 mt-1" onClick={handleBookCall}>Book a free call</button>
           </div>
         </div>
       </header>

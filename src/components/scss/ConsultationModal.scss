@@ -1,0 +1,524 @@
+$primary-orange: #e06d44;
+$primary-orange-hover: #c95c34;
+$modal-bg: #fbfbf9;
+$text-dark: #1b2e35;
+$text-muted: #5d6d74;
+$input-border: #dbe2e6;
+$input-bg: #f4f6f8;
+$error-red: #dc3545;
+$error-bg: #fff8f8;
+$error-border: #f1aeb5;
+
+.consultation-modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(5px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow-y: auto;
+  animation: modalOverlayFadeIn 0.22s ease-out;
+}
+
+@keyframes modalOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.consultation-card {
+  background-color: $modal-bg;
+  border-radius: 28px;
+  border: none;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+  padding: 2.25rem 2.5rem;
+  max-width: 540px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  animation: modalPopUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+  .close-button {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: transparent;
+    border: none;
+    font-size: 1.25rem;
+    color: #8c9ba5;
+    line-height: 1;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      color: $text-dark;
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+  }
+
+  .badge-caption {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $primary-orange;
+    margin-bottom: 0.5rem;
+  }
+
+  .heading-title {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 2.25rem;
+    line-height: 1.15;
+    color: $text-dark;
+    margin-bottom: 0.9rem;
+  }
+
+  .subheading-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: $text-muted;
+    margin-bottom: 1.75rem;
+  }
+
+  .form-label {
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: $text-dark;
+    margin-bottom: 0.4rem;
+
+    .required-star {
+      color: $error-red;
+      font-weight: bold;
+    }
+  }
+
+  .custom-input,
+  .custom-select {
+    background-color: $input-bg;
+    border: 1px solid $input-border;
+    border-radius: 14px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: $text-dark;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+    &::placeholder {
+      color: #9aa8b0;
+    }
+
+    &:focus {
+      background-color: #fff;
+      border-color: $primary-orange;
+      box-shadow: 0 0 0 3px rgba(224, 109, 68, 0.15);
+      outline: none;
+    }
+
+    &.is-invalid {
+      border-color: $error-red !important;
+      background-color: $error-bg !important;
+
+      &:focus {
+        border-color: $error-red !important;
+        box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15) !important;
+      }
+    }
+  }
+
+  .custom-select {
+    cursor: pointer;
+  }
+
+  .phone-input-group {
+    display: flex;
+    align-items: stretch;
+    background-color: $input-bg;
+    border: 1px solid $input-border;
+    border-radius: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    overflow: hidden;
+
+    &:focus-within {
+      background-color: #fff;
+      border-color: $primary-orange;
+      box-shadow: 0 0 0 3px rgba(224, 109, 68, 0.15);
+    }
+
+    &.is-invalid {
+      border-color: $error-red !important;
+      background-color: $error-bg !important;
+
+      &:focus-within {
+        border-color: $error-red !important;
+        box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15) !important;
+      }
+    }
+
+    .country-code-select {
+      flex: 0 0 auto;
+      width: 145px;
+      max-width: 42%;
+      background-color: transparent;
+      border: none;
+      border-right: 1px solid $input-border;
+      border-radius: 0;
+      padding: 0.75rem 0.6rem 0.75rem 0.85rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: $text-dark;
+      cursor: pointer;
+      background-position: right 0.45rem center;
+      background-size: 14px 10px;
+
+      &:focus {
+        outline: none;
+        box-shadow: none;
+      }
+
+      option {
+        color: $text-dark;
+        background-color: #fff;
+      }
+    }
+
+    .phone-number-input {
+      flex: 1 1 auto;
+      background-color: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: $text-dark;
+
+      &::placeholder {
+        color: #9aa8b0;
+      }
+
+      &:focus {
+        outline: none;
+        box-shadow: none;
+        background-color: transparent;
+      }
+
+      &.is-invalid {
+        border: none !important;
+        background-color: transparent !important;
+      }
+    }
+  }
+
+  .field-error {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: $error-red;
+    font-size: 0.775rem;
+    font-weight: 500;
+    margin-top: 0.35rem;
+    line-height: 1.3;
+    animation: fadeInError 0.2s ease-in-out;
+
+    .error-icon {
+      flex-shrink: 0;
+    }
+  }
+
+  @keyframes fadeInError {
+    from {
+      opacity: 0;
+      transform: translateY(-3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .btn-submit {
+    background-color: $primary-orange;
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.85rem 1.5rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    &:hover:not(:disabled) {
+      background-color: $primary-orange-hover;
+      color: #fff;
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    &:disabled {
+      opacity: 0.85;
+      cursor: not-allowed;
+    }
+
+    .spinner-icon {
+      animation: spin 0.85s linear infinite;
+    }
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Success Confirmation Screen */
+  .consultation-success-state {
+    padding: 1rem 0;
+
+    .success-icon-wrapper {
+      display: inline-flex;
+      padding: 0.75rem;
+      border-radius: 50%;
+      background-color: rgba(25, 135, 84, 0.1);
+      color: #198754;
+      animation: scaleCheck 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .heading-title {
+      margin-bottom: 0.75rem;
+    }
+
+    .subheading-text {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-width: 440px;
+      margin: 0 auto 2rem auto;
+    }
+  }
+
+  @keyframes scaleCheck {
+    0% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 576px) {
+  .consultation-card {
+    padding: 1.75rem 1.25rem;
+    border-radius: 20px;
+
+    .heading-title {
+      font-size: 1.75rem;
+    }
+
+    .close-button {
+      top: 1rem;
+      right: 1rem;
+    }
+
+    .phone-input-group {
+      .country-code-select {
+        width: 125px;
+        font-size: 0.825rem;
+        padding-left: 0.65rem;
+        padding-right: 0.5rem;
+      }
+
+      .phone-number-input {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        font-size: 0.85rem;
+      }
+    }
+  }
+
+  .discard-warning-backdrop {
+    padding: 1rem;
+
+    .discard-warning-card {
+      padding: 1.75rem 1.25rem;
+      border-radius: 20px;
+
+      .warning-title {
+        font-size: 1.4rem;
+      }
+
+      .warning-desc {
+        font-size: 0.9rem;
+      }
+
+      .warning-actions {
+        width: 100%;
+
+        .btn {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   Discard Warning Confirmation Modal
+   ========================================================================== */
+.discard-warning-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(6px);
+  z-index: 2200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: warningFadeIn 0.2s ease-out;
+
+  .discard-warning-card {
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 2.25rem 2rem;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(224, 109, 68, 0.15);
+    animation: warningPopUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+    .warning-icon-wrapper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: #fef3c7;
+      color: #d97706;
+      margin-bottom: 1.15rem;
+
+      .warning-icon {
+        stroke-width: 2.2;
+      }
+    }
+
+    .warning-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+
+    .warning-desc {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: $text-muted;
+      margin-bottom: 1.75rem;
+    }
+
+    .warning-actions {
+      .btn {
+        font-size: 0.95rem;
+        font-weight: 600;
+        padding: 0.8rem 1.4rem;
+        border-radius: 9999px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        cursor: pointer;
+      }
+
+      .btn-keep-editing {
+        background-color: #1b2e35;
+        color: #ffffff;
+        border: 1px solid #1b2e35;
+
+        &:hover {
+          background-color: #111e23;
+          border-color: #111e23;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 16px rgba(27, 46, 53, 0.22);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
+
+      .btn-discard-close {
+        background-color: transparent;
+        color: #dc3545;
+        border: 1.5px solid #f1aeb5;
+
+        &:hover {
+          background-color: #dc3545;
+          color: #ffffff;
+          border-color: #dc3545;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 16px rgba(220, 53, 69, 0.22);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
+    }
+  }
+}
+
+@keyframes warningFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes warningPopUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

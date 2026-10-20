@@ -52,7 +52,7 @@ export default function HowItWorks() {
       <div className="container py-4 max-width-wrap mx-auto">
         
         {/* Section Header */}
-        <div className="header-wrap mb-5">
+        <div className="header-wrap mb-5 reveal-on-scroll">
           <span className="eyebrow-text text-uppercase fw-bold d-block mb-3">
             A partnership, not a hand-off
           </span>
@@ -64,7 +64,7 @@ export default function HowItWorks() {
 
         {/* 5-Step Process Grid */}
         <div className="process-grid rounded-4 p-4 p-lg-0 border-top border-bottom">
-          <div className="row g-0">
+          <div className="row g-0 reveal-stagger">
             {stepsData.map((step, idx) => {
               const IconComponent = step.icon;
               return (

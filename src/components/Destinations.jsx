@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import './scss/Destinations.scss';
 
@@ -103,7 +102,7 @@ export default function Destinations() {
       <div className="container py-4 max-width-wrap mx-auto">
         
         {/* Section Header */}
-        <div className="row mb-5 align-items-end g-4">
+        <div className="row mb-5 align-items-end g-4 reveal-on-scroll">
           <div className="col-lg-7">
             <span className="eyebrow text-uppercase fw-bold text-coral">Find your place in the world</span>
             <h2 className="display-4 fw-bold text-navy mt-3 lh-1" >
@@ -119,13 +118,19 @@ export default function Destinations() {
         </div>
 
         {/* Custom CSS Grid Layout */}
-        <div className="destinations-grid">
+        <div className="destinations-grid reveal-stagger">
           {destinationsList.map((dest, idx) => (
             <article 
               key={idx}
               className={`destination-card ${dest.cardClass} rounded-4 text-white p-4 d-flex flex-column justify-content-between position-relative overflow-hidden`}
-              style={{ backgroundImage: `url(${dest.image})` }}
             >
+              {/* GPU-Accelerated Smooth Background Zoom */}
+              <div 
+                className="card-bg-image" 
+                style={{ backgroundImage: `url(${dest.image})` }} 
+                aria-hidden="true"
+              />
+
               {/* Content Overlay Top */}
               <div className="position-relative z-2">
                 <span className="badge-tag rounded-pill px-3 py-1 text-uppercase mb-3 d-inline-block">
