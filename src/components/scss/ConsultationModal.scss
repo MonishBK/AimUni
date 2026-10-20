@@ -155,6 +155,84 @@ $error-border: #f1aeb5;
     cursor: pointer;
   }
 
+  .phone-input-group {
+    display: flex;
+    align-items: stretch;
+    background-color: $input-bg;
+    border: 1px solid $input-border;
+    border-radius: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    overflow: hidden;
+
+    &:focus-within {
+      background-color: #fff;
+      border-color: $primary-orange;
+      box-shadow: 0 0 0 3px rgba(224, 109, 68, 0.15);
+    }
+
+    &.is-invalid {
+      border-color: $error-red !important;
+      background-color: $error-bg !important;
+
+      &:focus-within {
+        border-color: $error-red !important;
+        box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15) !important;
+      }
+    }
+
+    .country-code-select {
+      flex: 0 0 auto;
+      width: 145px;
+      max-width: 42%;
+      background-color: transparent;
+      border: none;
+      border-right: 1px solid $input-border;
+      border-radius: 0;
+      padding: 0.75rem 0.6rem 0.75rem 0.85rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: $text-dark;
+      cursor: pointer;
+      background-position: right 0.45rem center;
+      background-size: 14px 10px;
+
+      &:focus {
+        outline: none;
+        box-shadow: none;
+      }
+
+      option {
+        color: $text-dark;
+        background-color: #fff;
+      }
+    }
+
+    .phone-number-input {
+      flex: 1 1 auto;
+      background-color: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: $text-dark;
+
+      &::placeholder {
+        color: #9aa8b0;
+      }
+
+      &:focus {
+        outline: none;
+        box-shadow: none;
+        background-color: transparent;
+      }
+
+      &.is-invalid {
+        border: none !important;
+        background-color: transparent !important;
+      }
+    }
+  }
+
   .field-error {
     display: flex;
     align-items: center;
@@ -274,6 +352,21 @@ $error-border: #f1aeb5;
     .close-button {
       top: 1rem;
       right: 1rem;
+    }
+
+    .phone-input-group {
+      .country-code-select {
+        width: 125px;
+        font-size: 0.825rem;
+        padding-left: 0.65rem;
+        padding-right: 0.5rem;
+      }
+
+      .phone-number-input {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        font-size: 0.85rem;
+      }
     }
   }
 
