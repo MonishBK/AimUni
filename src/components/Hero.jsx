@@ -2,8 +2,10 @@ import { Globe2, ArrowRight, ArrowDownRight, ArrowUpRight, MapPin } from 'lucide
 import "./scss/Hero.scss"
 import { Avatar } from 'antd';
 import GlobeImage from "../assets/images/globe.png"
+import { useConsultationModal } from '../context/useConsultationModal';
 
 export default function Hero() {
+  const { openModal } = useConsultationModal();
   return (
     <section id="top" className="hero-section container-fluid position-relative overflow-hidden pt-5 py-md-6">
       <div className="hero-grid"></div>
@@ -26,13 +28,20 @@ export default function Hero() {
             </p>
             
             <div className="d-flex flex-column flex-sm-row gap-3">
-              <button type="button" className="btn primary-button rounded-pill px-4 py-3 fw-bold d-inline-flex align-items-center justify-content-center gap-3 shadow-sm">
+              <button 
+                type="button" 
+                onClick={() => openModal()}
+                className="btn primary-button rounded-pill px-4 py-3 fw-bold d-inline-flex align-items-center justify-content-center gap-3 shadow-sm"
+              >
                 Start with a free consultation <ArrowRight size={17} />
               </button>
               
-              <button type="button" className="btn secondry-button rounded-pill px-4 py-3 fw-bold d-inline-flex align-items-center justify-content-center gap-2 bg-white bg-opacity-50">
+              <a 
+                href="#destinations" 
+                className="btn secondry-button rounded-pill px-4 py-3 fw-bold d-inline-flex align-items-center justify-content-center gap-2 bg-white bg-opacity-50 text-decoration-none text-dark"
+              >
                 Explore destinations <ArrowDownRight size={16} />
-              </button>
+              </a>
             </div>
           </div>
 

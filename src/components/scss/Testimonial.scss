@@ -1,5 +1,5 @@
 .testimonial-section {
-  background-color: #fbf9f4; // Off-white cream background
+  background-color: #fbf9f4;
 
   .max-width-wrap {
     max-width: 1180px;
@@ -8,7 +8,7 @@
   .eyebrow-tag {
     font-size: 11px;
     letter-spacing: 0.14em;
-    color: #527262; // Sage green accent
+    color: #527262;
   }
 
   .section-title {
@@ -18,33 +18,45 @@
     font-family: 'Fraunces', Georgia, serif;
 
     .coral-text {
-      color: #ef654e; // Coral orange highlight
+      color: #ef654e;
       font-style: italic;
     }
   }
 
   /* Carousel Navigation Buttons */
   .carousel-control-btn {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     background-color: #e6ede6;
     border: 1px solid rgba(82, 114, 98, 0.2);
     color: #1d2b44;
-    transition: all 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
 
     &:hover {
-      background-color: #527262;
+      background-color: #1d2b44;
       color: #ffffff;
-      border-color: #527262;
+      border-color: #1d2b44;
+      transform: translateY(-2px) scale(1.08);
+      box-shadow: 0 6px 16px rgba(29, 43, 68, 0.2);
+    }
+
+    &:active {
+      transform: translateY(0) scale(0.96);
     }
   }
 
   /* Testimonial Card */
   .testimonial-card {
-    background-color: #e6ede6; // Soft pastel sage card background
+    background-color: #e6ede6;
     min-height: 300px;
     border: 1px solid rgba(82, 114, 98, 0.15);
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+
+    &:hover {
+      box-shadow: 0 16px 36px -8px rgba(82, 114, 98, 0.2);
+      transform: translateY(-4px);
+    }
 
     &.fade-in {
       opacity: 1;
@@ -53,29 +65,31 @@
 
     &.fade-out {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(8px);
     }
 
     .text-coral {
       color: #ef654e;
     }
 
-    .sparkle-icon {
-      fill: #ef654e;
-      stroke: #ef654e;
-    }
-
     .quote-text {
-      font-size: 30px;
-      color: #1d2b44;
-      letter-spacing: -0.03em;
+      font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+      line-height: 1.45;
+      font-weight: 500;
       font-family: 'Fraunces', Georgia, serif;
     }
 
-    .student-tag {
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      color: #687287;
+    .author-name {
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .testimonial-section {
+    .section-title {
+      font-size: 42px;
     }
   }
 }

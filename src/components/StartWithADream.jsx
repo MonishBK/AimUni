@@ -10,7 +10,7 @@ export default function StartWithADream() {
         <div className="row align-items-center gx-5 gy-5 max-width-wrap mx-auto">
           
           {/* Left Column: Typography & Action */}
-          <div className="col-lg-5">
+          <div className="col-lg-5 reveal-on-scroll">
             <span className="eyebrow-tag d-block text-uppercase fw-bold mb-3">
               For students with big plans
             </span>
@@ -35,7 +35,7 @@ export default function StartWithADream() {
 
           {/* Right Column: Cards with Images */}
           <div className="col-lg-7">
-            <div className="row g-2]4">
+            <div className="row g-4 reveal-stagger">
               
               {/* Sage Green Card */}
               <div className="col-6">

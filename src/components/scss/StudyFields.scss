@@ -1,5 +1,5 @@
 .study-fields-section {
-  background-color: #eaf0eb; // Soft sage green background matching screenshot
+  background-color: #eaf0eb;
 
   .max-width-wrap {
     max-width: 1180px;
@@ -16,11 +16,6 @@
     color: #1d2b44;
     letter-spacing: -0.04em;
     font-family: 'Fraunces', Georgia, serif;
-
-    .coral-highlight-box {
-      background-color: #ef654e; // Coral orange highlight background
-      border-radius: 4px;
-    }
 
     .coral-text {
       color: #ef654e;
@@ -42,30 +37,43 @@
     color: #3b4e3e;
     font-weight: 600;
     font-size: 0.9rem;
-    transition: all 0.25s ease;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
     &:hover {
-      background-color: rgba(82, 114, 98, 0.1);
+      background-color: rgba(82, 114, 98, 0.12);
       border-color: #527262;
+      transform: translateY(-2px);
     }
 
     &.active {
       background-color: #527262;
       border-color: #527262;
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(82, 114, 98, 0.25);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(82, 114, 98, 0.3);
     }
   }
 
   /* Right Feature Card */
   .feature-card {
-    background-color: #1d2b44; // Dark navy theme
+    background-color: #1d2b44;
     min-height: 440px;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 60px -12px rgba(29, 43, 68, 0.55);
+    }
 
     .icon-badge {
       width: 52px;
       height: 52px;
       background-color: #ef654e;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    &:hover .icon-badge {
+      transform: scale(1.08) rotate(-6deg);
     }
 
     .border-white-20 {
@@ -76,30 +84,56 @@
       font-size: 11px;
       letter-spacing: 0.08em;
       background-color: rgba(255, 255, 255, 0.05);
+      transition: background-color 0.25s ease;
     }
 
     .card-headline {
       letter-spacing: -0.03em;
       max-width: 480px;
       font-family: 'Fraunces', Georgia, serif;
+      animation: tabFadeIn 0.35s ease-out;
     }
 
     .card-desc {
       font-size: 1rem;
       line-height: 1.6;
       max-width: 460px;
+      animation: tabFadeIn 0.4s ease-out;
     }
 
-    .card-action-btn {
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-
-      &:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+    @keyframes tabFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
 
-    /* Decorative Circle Shapes */
+    .card-action-btn {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+
+      svg {
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(255, 255, 255, 0.25);
+
+        svg {
+          transform: translateX(4px);
+        }
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+
+    /* Ambient Decorative Circle Shapes */
     .bg-circle {
       position: absolute;
       border-radius: 50%;
@@ -112,6 +146,7 @@
         width: 260px;
         height: 260px;
         border: 28px solid rgba(239, 101, 78, 0.15);
+        animation: circleFloatSlow 10s ease-in-out infinite alternate;
       }
 
       &.circle-bottom-left {
@@ -120,7 +155,17 @@
         width: 280px;
         height: 280px;
         border: 34px solid rgba(255, 255, 255, 0.06);
+        animation: circleFloatSlow 12s ease-in-out infinite alternate-reverse;
       }
     }
+  }
+}
+
+@keyframes circleFloatSlow {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    transform: scale(1.08) rotate(6deg);
   }
 }

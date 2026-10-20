@@ -1,5 +1,5 @@
 .how-it-works-section {
-  background-color: #faf8f2; // Warm off-white background matching design
+  background-color: #faf8f2;
 
   .max-width-wrap {
     max-width: 1180px;
@@ -8,17 +8,17 @@
   .eyebrow-text {
     font-size: 11px;
     letter-spacing: 0.14em;
-    color: #e85f4b; // Coral accent color
+    color: #e85f4b;
   }
 
   .main-headline {
     font-size: clamp(3rem, 6vw, 4.8rem);
-    color: #1d2b44; // Dark navy
+    color: #1d2b44;
     letter-spacing: -0.04em;
     font-family: 'Fraunces', Georgia, serif;
 
     .green-text {
-      color: #527262; // Sage green
+      color: #527262;
     }
   }
 
@@ -38,25 +38,40 @@
 
   /* Step Card Styling */
   .step-card {
-    transition: background-color 0.25s ease, transform 0.25s ease;
+    transition: background-color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
     min-height: 300px;
+    border-radius: 12px;
+    cursor: default;
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.6);
+      background-color: rgba(255, 255, 255, 0.9);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px -8px rgba(29, 43, 68, 0.1);
+
+      .step-icon {
+        transform: scale(1.18);
+        color: #e85f4b;
+      }
+
+      .step-number {
+        transform: translateY(-1px);
+      }
 
       .arrow-indicator {
         color: #1d2b44;
-        transform: translateX(4px);
+        transform: translateX(6px);
       }
     }
 
     .step-number {
       font-size: 0.85rem;
       color: #e85f4b;
+      transition: transform 0.25s ease;
     }
 
     .step-icon {
       color: #527262;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
     }
 
     .step-title {
@@ -74,7 +89,7 @@
     }
 
     .arrow-indicator {
-      transition: transform 0.25s ease, color 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
     }
   }
 }
