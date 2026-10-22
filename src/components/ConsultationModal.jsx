@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { AlertCircle, AlertTriangle, CheckCircle2, ArrowRight, Loader2, X } from 'lucide-react';
+import { sendConsultationLead } from '../services/leadService';
 import './scss/ConsultationModal.scss';
 
 const DEFAULT_FORM_DATA = {
@@ -12,57 +13,529 @@ const DEFAULT_FORM_DATA = {
 };
 
 const COUNTRY_CODES = [
-  { code: '+91', country: 'India', flag: '🇮🇳' },
-  { code: '+44', country: 'UK', flag: '🇬🇧' },
-  { code: '+1', country: 'USA', flag: '🇺🇸' },
-  { code: '+1-CA', dialCode: '+1', country: 'Canada', flag: '🇨🇦' },
-  { code: '+61', country: 'Australia', flag: '🇦🇺' },
-  { code: '+49', country: 'Germany', flag: '🇩🇪' },
-  { code: '+353', country: 'Ireland', flag: '🇮🇪' },
-  { code: '+33', country: 'France', flag: '🇫🇷' },
-  { code: '+31', country: 'Netherlands', flag: '🇳🇱' },
-  { code: '+971', country: 'UAE', flag: '🇦🇪' },
-  { code: '+65', country: 'Singapore', flag: '🇸🇬' },
-  { code: '+64', country: 'New Zealand', flag: '🇳🇿' },
-  { code: '+48', country: 'Poland', flag: '🇵🇱' },
-  { code: '+420', country: 'Czechia', flag: '🇨🇿' },
-  { code: '+86', country: 'China', flag: '🇨🇳' },
-  { code: '+234', country: 'Nigeria', flag: '🇳🇬' },
-  { code: '+880', country: 'Bangladesh', flag: '🇧🇩' },
-  { code: '+977', country: 'Nepal', flag: '🇳🇵' },
-  { code: '+94', country: 'Sri Lanka', flag: '🇱🇰' },
-  { code: '+92', country: 'Pakistan', flag: '🇵🇰' },
-  { code: '+60', country: 'Malaysia', flag: '🇲🇾' },
-  { code: '+63', country: 'Philippines', flag: '🇵🇭' },
-  { code: '+62', country: 'Indonesia', flag: '🇮🇩' },
-  { code: '+84', country: 'Vietnam', flag: '🇻🇳' },
-  { code: '+82', country: 'South Korea', flag: '🇰🇷' },
-  { code: '+81', country: 'Japan', flag: '🇯🇵' },
-  { code: '+55', country: 'Brazil', flag: '🇧🇷' },
-  { code: '+52', country: 'Mexico', flag: '🇲🇽' },
-  { code: '+27', country: 'South Africa', flag: '🇿🇦' },
-  { code: '+254', country: 'Kenya', flag: '🇰🇪' },
-  { code: '+233', country: 'Ghana', flag: '🇬🇭' },
-  { code: '+966', country: 'Saudi Arabia', flag: '🇸🇦' },
-  { code: '+974', country: 'Qatar', flag: '🇶🇦' },
-  { code: '+968', country: 'Oman', flag: '🇴🇲' },
-  { code: '+965', country: 'Kuwait', flag: '🇰🇼' },
-  { code: '+973', country: 'Bahrain', flag: '🇧🇭' },
-  { code: '+39', country: 'Italy', flag: '🇮🇹' },
-  { code: '+34', country: 'Spain', flag: '🇪🇸' },
-  { code: '+46', country: 'Sweden', flag: '🇸🇪' },
-  { code: '+41', country: 'Switzerland', flag: '🇨🇭' },
-  { code: '+43', country: 'Austria', flag: '🇦🇹' },
-  { code: '+32', country: 'Belgium', flag: '🇧🇪' },
-  { code: '+45', country: 'Denmark', flag: '🇩🇰' },
-  { code: '+47', country: 'Norway', flag: '🇳🇴' },
-  { code: '+358', country: 'Finland', flag: '🇫🇮' },
-  { code: '+351', country: 'Portugal', flag: '🇵🇹' },
-  { code: '+30', country: 'Greece', flag: '🇬🇷' },
-  { code: '+36', country: 'Hungary', flag: '🇭🇺' },
-  { code: '+90', country: 'Turkey', flag: '🇹🇷' },
-  { code: '+20', country: 'Egypt', flag: '🇪🇬' },
+  {
+    code: '+91',
+    country: 'India',
+    flag: '🇮🇳',
+    placeholder: '98765 43210',
+    digits: 10,
+    pattern: /^[6-9]\d{9}$/,
+    errorMessage: 'Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.',
+  },
+  {
+    code: '+44',
+    country: 'UK',
+    flag: '🇬🇧',
+    placeholder: '7911 123456',
+    digits: 10,
+    pattern: /^[1-9]\d{9}$/,
+    errorMessage: 'Please enter a valid 10-digit UK phone number (omit the leading 0).',
+  },
+  {
+    code: '+1',
+    country: 'USA',
+    flag: '🇺🇸',
+    placeholder: '202 555 0123',
+    digits: 10,
+    pattern: /^[2-9]\d{2}[2-9]\d{6}$/,
+    errorMessage: 'Please enter a valid 10-digit US phone number with area code.',
+  },
+  {
+    code: '+1-CA',
+    dialCode: '+1',
+    country: 'Canada',
+    flag: '🇨🇦',
+    placeholder: '416 555 0123',
+    digits: 10,
+    pattern: /^[2-9]\d{2}[2-9]\d{6}$/,
+    errorMessage: 'Please enter a valid 10-digit Canadian phone number with area code.',
+  },
+  {
+    code: '+61',
+    country: 'Australia',
+    flag: '🇦🇺',
+    placeholder: '412 345 678',
+    digits: 9,
+    pattern: /^[2-478]\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit Australian phone number (omit the leading 0).',
+  },
+  {
+    code: '+49',
+    country: 'Germany',
+    flag: '🇩🇪',
+    placeholder: '151 23456789',
+    min: 10,
+    max: 11,
+    pattern: /^[1-9]\d{9,10}$/,
+    errorMessage: 'Please enter a valid German phone number (10 to 11 digits, omit the leading 0).',
+  },
+  {
+    code: '+353',
+    country: 'Ireland',
+    flag: '🇮🇪',
+    placeholder: '87 123 4567',
+    digits: 9,
+    pattern: /^[1-9]\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit Irish phone number (omit the leading 0).',
+  },
+  {
+    code: '+33',
+    country: 'France',
+    flag: '🇫🇷',
+    placeholder: '6 12 34 56 78',
+    digits: 9,
+    pattern: /^[1-9]\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit French phone number (omit the leading 0).',
+  },
+  {
+    code: '+31',
+    country: 'Netherlands',
+    flag: '🇳🇱',
+    placeholder: '6 12345678',
+    digits: 9,
+    pattern: /^[1-9]\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit Dutch phone number (omit the leading 0).',
+  },
+  {
+    code: '+971',
+    country: 'UAE',
+    flag: '🇦🇪',
+    placeholder: '50 123 4567',
+    digits: 9,
+    pattern: /^[2-9]\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit UAE phone number (e.g. 50 123 4567).',
+  },
+  {
+    code: '+65',
+    country: 'Singapore',
+    flag: '🇸🇬',
+    placeholder: '8123 4567',
+    digits: 8,
+    pattern: /^[89]\d{7}$/,
+    errorMessage: 'Please enter a valid 8-digit Singapore phone number starting with 8 or 9.',
+  },
+  {
+    code: '+64',
+    country: 'New Zealand',
+    flag: '🇳🇿',
+    placeholder: '21 123 4567',
+    min: 8,
+    max: 10,
+    pattern: /^[2-9]\d{7,9}$/,
+    errorMessage: 'Please enter a valid New Zealand phone number (8 to 10 digits).',
+  },
+  {
+    code: '+48',
+    country: 'Poland',
+    flag: '🇵🇱',
+    placeholder: '512 345 678',
+    digits: 9,
+    pattern: /^\d{9}$/,
+    errorMessage: 'Please enter a valid 9-digit Polish phone number.',
+  },
+  {
+    code: '+420',
+    country: 'Czechia',
+    flag: '🇨🇿',
+    placeholder: '601 123 456',
+    digits: 9,
+    pattern: /^\d{9}$/,
+    errorMessage: 'Please enter a valid 9-digit Czech phone number.',
+  },
+  {
+    code: '+86',
+    country: 'China',
+    flag: '🇨🇳',
+    placeholder: '138 0013 8000',
+    digits: 11,
+    pattern: /^1[3-9]\d{9}$/,
+    errorMessage: 'Please enter a valid 11-digit Chinese mobile number starting with 1.',
+  },
+  {
+    code: '+234',
+    country: 'Nigeria',
+    flag: '🇳🇬',
+    placeholder: '803 123 4567',
+    digits: 10,
+    pattern: /^[789]\d{9}$/,
+    errorMessage: 'Please enter a valid 10-digit Nigerian phone number (omit the leading 0).',
+  },
+  {
+    code: '+880',
+    country: 'Bangladesh',
+    flag: '🇧🇩',
+    placeholder: '1712 345678',
+    digits: 10,
+    pattern: /^1[3-9]\d{8}$/,
+    errorMessage: 'Please enter a valid 10-digit Bangladeshi mobile number starting with 1.',
+  },
+  {
+    code: '+977',
+    country: 'Nepal',
+    flag: '🇳🇵',
+    placeholder: '9841 234567',
+    digits: 10,
+    pattern: /^9[78]\d{8}$/,
+    errorMessage: 'Please enter a valid 10-digit Nepali mobile number starting with 98 or 97.',
+  },
+  {
+    code: '+94',
+    country: 'Sri Lanka',
+    flag: '🇱🇰',
+    placeholder: '77 123 4567',
+    digits: 9,
+    pattern: /^7[0-8]\d{7}$/,
+    errorMessage: 'Please enter a valid 9-digit Sri Lankan mobile number starting with 7.',
+  },
+  {
+    code: '+92',
+    country: 'Pakistan',
+    flag: '🇵🇰',
+    placeholder: '300 1234567',
+    digits: 10,
+    pattern: /^3\d{9}$/,
+    errorMessage: 'Please enter a valid 10-digit Pakistani mobile number starting with 3.',
+  },
+  {
+    code: '+60',
+    country: 'Malaysia',
+    flag: '🇲🇾',
+    placeholder: '12 345 6789',
+    min: 9,
+    max: 10,
+    pattern: /^1\d{8,9}$/,
+    errorMessage: 'Please enter a valid Malaysian phone number (9 to 10 digits).',
+  },
+  {
+    code: '+63',
+    country: 'Philippines',
+    flag: '🇵🇭',
+    placeholder: '917 123 4567',
+    digits: 10,
+    pattern: /^9\d{9}$/,
+    errorMessage: 'Please enter a valid 10-digit Philippine mobile number starting with 9.',
+  },
+  {
+    code: '+62',
+    country: 'Indonesia',
+    flag: '🇮🇩',
+    placeholder: '812 3456 7890',
+    min: 9,
+    max: 12,
+    pattern: /^8\d{8,11}$/,
+    errorMessage: 'Please enter a valid Indonesian mobile number starting with 8 (9 to 12 digits).',
+  },
+  {
+    code: '+84',
+    country: 'Vietnam',
+    flag: '🇻🇳',
+    placeholder: '91 234 5678',
+    digits: 9,
+    pattern: /^[35789]\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit Vietnamese mobile number (omit the leading 0).',
+  },
+  {
+    code: '+82',
+    country: 'South Korea',
+    flag: '🇰🇷',
+    placeholder: '10 1234 5678',
+    min: 9,
+    max: 10,
+    pattern: /^1[0-9]\d{7,8}$/,
+    errorMessage: 'Please enter a valid South Korean phone number (9 to 10 digits).',
+  },
+  {
+    code: '+81',
+    country: 'Japan',
+    flag: '🇯🇵',
+    placeholder: '90 1234 5678',
+    digits: 10,
+    pattern: /^[789]0\d{8}$/,
+    errorMessage: 'Please enter a valid 10-digit Japanese mobile number (omit the leading 0).',
+  },
+  {
+    code: '+55',
+    country: 'Brazil',
+    flag: '🇧🇷',
+    placeholder: '11 98765 4321',
+    min: 10,
+    max: 11,
+    pattern: /^[1-9]{2}9?\d{8}$/,
+    errorMessage: 'Please enter a valid Brazilian phone number with area code (10 to 11 digits).',
+  },
+  {
+    code: '+52',
+    country: 'Mexico',
+    flag: '🇲🇽',
+    placeholder: '55 1234 5678',
+    digits: 10,
+    pattern: /^[1-9]\d{9}$/,
+    errorMessage: 'Please enter a valid 10-digit Mexican phone number.',
+  },
+  {
+    code: '+27',
+    country: 'South Africa',
+    flag: '🇿🇦',
+    placeholder: '82 123 4567',
+    digits: 9,
+    pattern: /^[6-8]\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit South African mobile number (omit the leading 0).',
+  },
+  {
+    code: '+254',
+    country: 'Kenya',
+    flag: '🇰🇪',
+    placeholder: '712 345678',
+    digits: 9,
+    pattern: /^[17]\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit Kenyan mobile number starting with 7 or 1.',
+  },
+  {
+    code: '+233',
+    country: 'Ghana',
+    flag: '🇬🇭',
+    placeholder: '24 123 4567',
+    digits: 9,
+    pattern: /^[25]\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit Ghanaian mobile number (omit the leading 0).',
+  },
+  {
+    code: '+966',
+    country: 'Saudi Arabia',
+    flag: '🇸🇦',
+    placeholder: '50 123 4567',
+    digits: 9,
+    pattern: /^5\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit Saudi mobile number starting with 5.',
+  },
+  {
+    code: '+974',
+    country: 'Qatar',
+    flag: '🇶🇦',
+    placeholder: '5512 3456',
+    digits: 8,
+    pattern: /^[3567]\d{7}$/,
+    errorMessage: 'Please enter a valid 8-digit Qatari mobile number starting with 3, 5, 6, or 7.',
+  },
+  {
+    code: '+968',
+    country: 'Oman',
+    flag: '🇴🇲',
+    placeholder: '9123 4567',
+    digits: 8,
+    pattern: /^[79]\d{7}$/,
+    errorMessage: 'Please enter a valid 8-digit Omani mobile number starting with 7 or 9.',
+  },
+  {
+    code: '+965',
+    country: 'Kuwait',
+    flag: '🇰🇼',
+    placeholder: '9123 4567',
+    digits: 8,
+    pattern: /^[569]\d{7}$/,
+    errorMessage: 'Please enter a valid 8-digit Kuwaiti mobile number starting with 5, 6, or 9.',
+  },
+  {
+    code: '+973',
+    country: 'Bahrain',
+    flag: '🇧🇭',
+    placeholder: '3912 3456',
+    digits: 8,
+    pattern: /^[36]\d{7}$/,
+    errorMessage: 'Please enter a valid 8-digit Bahraini mobile number starting with 3 or 6.',
+  },
+  {
+    code: '+39',
+    country: 'Italy',
+    flag: '🇮🇹',
+    placeholder: '312 345 6789',
+    digits: 10,
+    pattern: /^3\d{9}$/,
+    errorMessage: 'Please enter a valid 10-digit Italian mobile number starting with 3.',
+  },
+  {
+    code: '+34',
+    country: 'Spain',
+    flag: '🇪🇸',
+    placeholder: '612 345 678',
+    digits: 9,
+    pattern: /^[67]\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit Spanish mobile number starting with 6 or 7.',
+  },
+  {
+    code: '+46',
+    country: 'Sweden',
+    flag: '🇸🇪',
+    placeholder: '70 123 45 67',
+    digits: 9,
+    pattern: /^7\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit Swedish mobile number (omit the leading 0).',
+  },
+  {
+    code: '+41',
+    country: 'Switzerland',
+    flag: '🇨🇭',
+    placeholder: '79 123 45 67',
+    digits: 9,
+    pattern: /^7\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit Swiss mobile number (omit the leading 0).',
+  },
+  {
+    code: '+43',
+    country: 'Austria',
+    flag: '🇦🇹',
+    placeholder: '664 1234567',
+    min: 10,
+    max: 11,
+    pattern: /^6\d{9,10}$/,
+    errorMessage: 'Please enter a valid Austrian mobile number (10 to 11 digits, omit the leading 0).',
+  },
+  {
+    code: '+32',
+    country: 'Belgium',
+    flag: '🇧🇪',
+    placeholder: '470 12 34 56',
+    digits: 9,
+    pattern: /^4\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit Belgian mobile number (omit the leading 0).',
+  },
+  {
+    code: '+45',
+    country: 'Denmark',
+    flag: '🇩🇰',
+    placeholder: '20 12 34 56',
+    digits: 8,
+    pattern: /^\d{8}$/,
+    errorMessage: 'Please enter a valid 8-digit Danish phone number.',
+  },
+  {
+    code: '+47',
+    country: 'Norway',
+    flag: '🇳🇴',
+    placeholder: '412 34 567',
+    digits: 8,
+    pattern: /^[49]\d{7}$/,
+    errorMessage: 'Please enter a valid 8-digit Norwegian mobile number starting with 4 or 9.',
+  },
+  {
+    code: '+358',
+    country: 'Finland',
+    flag: '🇫🇮',
+    placeholder: '40 123 4567',
+    min: 9,
+    max: 10,
+    pattern: /^[45]\d{8,9}$/,
+    errorMessage: 'Please enter a valid Finnish mobile number (9 to 10 digits, omit the leading 0).',
+  },
+  {
+    code: '+351',
+    country: 'Portugal',
+    flag: '🇵🇹',
+    placeholder: '912 345 678',
+    digits: 9,
+    pattern: /^9\d{8}$/,
+    errorMessage: 'Please enter a valid 9-digit Portuguese mobile number starting with 9.',
+  },
+  {
+    code: '+30',
+    country: 'Greece',
+    flag: '🇬🇷',
+    placeholder: '691 234 5678',
+    digits: 10,
+    pattern: /^69\d{8}$/,
+    errorMessage: 'Please enter a valid 10-digit Greek mobile number starting with 69.',
+  },
+  {
+    code: '+36',
+    country: 'Hungary',
+    flag: '🇭🇺',
+    placeholder: '20 123 4567',
+    digits: 9,
+    pattern: /^(20|30|70)\d{7}$/,
+    errorMessage: 'Please enter a valid 9-digit Hungarian mobile number (e.g. 20, 30, or 70).',
+  },
+  {
+    code: '+90',
+    country: 'Turkey',
+    flag: '🇹🇷',
+    placeholder: '532 123 4567',
+    digits: 10,
+    pattern: /^5\d{9}$/,
+    errorMessage: 'Please enter a valid 10-digit Turkish mobile number starting with 5 (omit the leading 0).',
+  },
+  {
+    code: '+20',
+    country: 'Egypt',
+    flag: '🇪🇬',
+    placeholder: '10 1234 5678',
+    digits: 10,
+    pattern: /^1[0125]\d{8}$/,
+    errorMessage: 'Please enter a valid 10-digit Egyptian mobile number starting with 10, 11, 12, or 15.',
+  },
 ];
+
+const COUNTRY_CONFIG_MAP = COUNTRY_CODES.reduce((acc, item) => {
+  acc[item.code] = item;
+  if (item.dialCode) {
+    acc[item.dialCode] = item;
+  }
+  return acc;
+}, {});
+
+const getCountryConfig = (code) => {
+  return COUNTRY_CONFIG_MAP[code] || COUNTRY_CONFIG_MAP[(code || '').split('-')[0]] || null;
+};
+
+const validatePhone = (phone, countryCode = '+91') => {
+  const trimmed = (phone || '').trim();
+  if (!trimmed) {
+    return 'Please enter your mobile number.';
+  }
+
+  // Remove common separators (spaces, dashes, parentheses, dots)
+  let cleanNumber = trimmed.replace(/[\s\-().]/g, '');
+
+  // Strip international dial prefix if user typed it with +
+  if (cleanNumber.startsWith('+')) {
+    const rawDial = (countryCode || '').replace('-CA', '');
+    if (cleanNumber.startsWith(rawDial)) {
+      cleanNumber = cleanNumber.slice(rawDial.length);
+    } else {
+      cleanNumber = cleanNumber.replace(/^\+\d{1,4}/, '');
+    }
+  }
+
+  // Check if non-digits remain
+  if (!/^\d+$/.test(cleanNumber)) {
+    return 'Please enter numbers only.';
+  }
+
+  // Check if user typed leading 0 (trunk code)
+  if (cleanNumber.startsWith('0')) {
+    return "Please omit the leading '0' when entering your mobile number with a country code.";
+  }
+
+  const config = getCountryConfig(countryCode);
+  if (config) {
+    if (config.digits && cleanNumber.length !== config.digits) {
+      return config.errorMessage;
+    }
+    if (config.min && config.max && (cleanNumber.length < config.min || cleanNumber.length > config.max)) {
+      return config.errorMessage;
+    }
+    if (config.pattern && !config.pattern.test(cleanNumber)) {
+      return config.errorMessage;
+    }
+    return '';
+  }
+
+  // Generic international fallback (E.164 standard: 6 to 15 digits)
+  if (cleanNumber.length < 6 || cleanNumber.length > 15) {
+    return 'Please enter a valid mobile number (6 to 15 digits).';
+  }
+
+  return '';
+};
 
 const INTEREST_LABELS = {
   not_sure: 'Not sure yet',
@@ -88,6 +561,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
   const [touched, setTouched] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
   const [showDiscardWarning, setShowDiscardWarning] = useState(false);
 
   const nameInputRef = useRef(null);
@@ -200,7 +674,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
 
   if (!isOpen) return null;
 
-  const validateField = (name, value) => {
+  const validateField = (name, value, allData = formData) => {
     switch (name) {
       case 'name': {
         const trimmed = (value || '').trim();
@@ -227,18 +701,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
         return '';
       }
       case 'phone': {
-        const trimmed = (value || '').trim();
-        if (!trimmed) {
-          return 'Please enter your mobile number.';
-        }
-        const cleanNumber = trimmed.replace(/[\s\-()]/g, '');
-        if (!/^\d+$/.test(cleanNumber)) {
-          return 'Please enter numbers only.';
-        }
-        if (cleanNumber.length < 6 || cleanNumber.length > 15) {
-          return 'Please enter a valid mobile number (6 to 15 digits).';
-        }
-        return '';
+        return validatePhone(value, allData?.countryCode || formData.countryCode);
       }
       case 'interest': {
         if (!value) {
@@ -260,7 +723,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
   const validateAll = (dataToValidate) => {
     const newErrors = {};
     Object.keys(DEFAULT_FORM_DATA).forEach((key) => {
-      const err = validateField(key, dataToValidate[key] || '');
+      const err = validateField(key, dataToValidate[key] || '', dataToValidate);
       if (err) {
         newErrors[key] = err;
       }
@@ -272,10 +735,19 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
     const { name, value } = e.target;
     const updatedData = { ...formData, [name]: value };
     setFormData(updatedData);
+    if (submitError) setSubmitError(null);
 
-    // Re-validate dynamic error as user types once touched
-    if (touched[name]) {
-      const fieldError = validateField(name, value);
+    // If countryCode changes, dynamically re-validate phone if touched
+    if (name === 'countryCode') {
+      if (touched.phone && formData.phone) {
+        const phoneError = validatePhone(formData.phone, value);
+        setErrors((prev) => ({
+          ...prev,
+          phone: phoneError,
+        }));
+      }
+    } else if (touched[name]) {
+      const fieldError = validateField(name, value, updatedData);
       setErrors((prev) => ({
         ...prev,
         [name]: fieldError,
@@ -286,7 +758,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
   const handleBlur = (e) => {
     const { name, value } = e.target;
     setTouched((prev) => ({ ...prev, [name]: true }));
-    const fieldError = validateField(name, value);
+    const fieldError = validateField(name, value, formData);
     setErrors((prev) => ({
       ...prev,
       [name]: fieldError,
@@ -318,14 +790,22 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
     }
 
     setIsSubmitting(true);
+    setSubmitError(null);
 
     try {
-      // Simulate consultation request submission
-      await new Promise((resolve) => setTimeout(resolve, 600));
-      console.log('Submitted consultation data:', formData);
+      const cleanPhone = (formData.phone || '').trim().replace(/[\s\-().]/g, '');
+      const dialCode = (formData.countryCode || '+91').split('-')[0];
+      await sendConsultationLead({
+        ...formData,
+        countryCode: dialCode,
+        phone: cleanPhone,
+      });
       setIsSubmitted(true);
     } catch (error) {
       console.error('Error submitting consultation form:', error);
+      setSubmitError(
+        'Unable to send your consultation request right now. Please check your connection or email us directly at infoaimuni@gmail.com.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -351,6 +831,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
           type="button" 
           className="close-button" 
           onClick={handleRequestClose} 
+          disabled={isSubmitting}
           aria-label="Close"
         >
           <X size={20} />
@@ -368,7 +849,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
             <p className="subheading-text">
               Thank you, <strong>{formData.name}</strong>. An AimUni adviser will review your interest in{' '}
               <strong>{INTEREST_LABELS[formData.interest] || formData.interest}</strong> ({STUDY_LEVEL_LABELS[formData.studyLevel] || formData.studyLevel}) and reach out to{' '}
-              <strong>{formData.email}</strong> and <strong>{formData.countryCode} {formData.phone}</strong> shortly to schedule your consultation.
+              <strong>{formData.email}</strong> and <strong>{(formData.countryCode || '+91').split('-')[0]} {formData.phone}</strong> shortly to schedule your consultation.
             </p>
             <button 
               type="button" 
@@ -406,6 +887,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
                   value={formData.name}
                   onChange={handleChange}
                   onBlur={handleBlur}
+                  disabled={isSubmitting}
                   aria-invalid={touched.name && !!errors.name}
                   aria-describedby={touched.name && errors.name ? "name-error" : undefined}
                 />
@@ -432,6 +914,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
                   value={formData.email}
                   onChange={handleChange}
                   onBlur={handleBlur}
+                  disabled={isSubmitting}
                   aria-invalid={touched.email && !!errors.email}
                   aria-describedby={touched.email && errors.email ? "email-error" : undefined}
                 />
@@ -448,17 +931,18 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
                 <label htmlFor="phone" className="form-label">
                   Mobile number <span className="required-star">*</span>
                 </label>
-                <div className={`phone-input-group ${touched.phone && errors.phone ? 'is-invalid' : ''}`}>
+                <div className={`phone-input-group ${isSubmitting ? 'is-disabled' : ''} ${touched.phone && errors.phone ? 'is-invalid' : ''}`}>
                   <select
                     className="form-select country-code-select"
                     id="countryCode"
                     name="countryCode"
                     value={formData.countryCode}
                     onChange={handleChange}
+                    disabled={isSubmitting}
                     aria-label="Country calling code"
                   >
                     {COUNTRY_CODES.map((item) => (
-                      <option key={`${item.code}-${item.country}`} value={item.dialCode || item.code}>
+                      <option key={`${item.code}-${item.country}`} value={item.code}>
                         {item.flag} {item.country} ({item.dialCode || item.code})
                       </option>
                     ))}
@@ -470,10 +954,11 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
                     className={`form-control phone-number-input ${touched.phone && errors.phone ? 'is-invalid' : ''}`}
                     id="phone"
                     name="phone"
-                    placeholder="98765 43210"
+                    placeholder={getCountryConfig(formData.countryCode)?.placeholder || '98765 43210'}
                     value={formData.phone}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    disabled={isSubmitting}
                     aria-invalid={touched.phone && !!errors.phone}
                     aria-describedby={touched.phone && errors.phone ? "phone-error" : undefined}
                   />
@@ -499,6 +984,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
                     value={formData.interest}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    disabled={isSubmitting}
                     aria-invalid={touched.interest && !!errors.interest}
                     aria-describedby={touched.interest && errors.interest ? "interest-error" : undefined}
                   >
@@ -527,6 +1013,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
                     value={formData.studyLevel}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    disabled={isSubmitting}
                     aria-invalid={touched.studyLevel && !!errors.studyLevel}
                     aria-describedby={touched.studyLevel && errors.studyLevel ? "studyLevel-error" : undefined}
                   >
@@ -543,6 +1030,14 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
                   )}
                 </div>
               </div>
+
+              {/* Submit Error Banner */}
+              {submitError && (
+                <div className="submit-error-banner d-flex align-items-center gap-2 mb-3" role="alert">
+                  <AlertCircle size={16} className="error-icon flex-shrink-0" />
+                  <span>{submitError}</span>
+                </div>
+              )}
 
               {/* Submit button */}
               <button 
