@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import './scss/Destinations.scss';
+import { useConsultationModal } from '../context/useConsultationModal';
 
 // Image imports
 import UnitedKingdom from "../assets/images/uk.avif";
@@ -97,6 +98,8 @@ const destinationsList = [
 ];
 
 export default function Destinations() {
+  const { openModal } = useConsultationModal();
+
   return (
     <section id="destinations" className="destinations-section py-5 py-md-6">
       <div className="container py-4 max-width-wrap mx-auto">
@@ -122,6 +125,15 @@ export default function Destinations() {
           {destinationsList.map((dest, idx) => (
             <article 
               key={idx}
+              role="button"
+              tabIndex={0}
+              onClick={() => openModal()}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  openModal();
+                }
+              }}
               className={`destination-card ${dest.cardClass} rounded-4 text-white p-4 d-flex flex-column justify-content-between position-relative overflow-hidden`}
             >
               {/* GPU-Accelerated Smooth Background Zoom */}
@@ -149,7 +161,14 @@ export default function Destinations() {
                     </span>
                   ))}
                 </div>
-                <button type="button" className="explore-btn btn p-0 text-white fw-bold d-inline-flex align-items-center gap-2">
+                <button 
+                  type="button" 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openModal();
+                  }}
+                  className="explore-btn btn p-0 text-white fw-bold d-inline-flex align-items-center gap-2"
+                >
                   Explore {dest.name} <ArrowRight size={14} />
                 </button>
               </div>

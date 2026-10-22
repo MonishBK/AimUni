@@ -6,7 +6,7 @@ const faqsData = [
   {
     id: 'faq-1',
     question: 'When should I start planning?',
-    answer: 'The earlier the better, especially for competitive courses and scholarship deadlines. For most September intakes, we recommend starting 9–12 months ahead. If your deadline is closer, talk to us anyway — we will give you an honest route forward.'
+    answer: 'The earlier the better, especially for competitive courses and scholarship deadlines. For most September intakes, we recommend starting 9–12 months ahead. If your deadline is closer, talk to us anyway we will give you an honest route forward.'
   },
   {
     id: 'faq-2',

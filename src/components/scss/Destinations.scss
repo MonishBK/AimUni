@@ -98,10 +98,12 @@
       transition: opacity 0.28s ease;
     }
 
-    /* Fast, smooth hover state */
-    &:hover {
+    /* Fast, smooth hover and focus states */
+    &:hover,
+    &:focus-visible {
+      outline: none;
       transform: translateY(-6px);
-      box-shadow: 0 20px 42px -8px rgba(15, 23, 42, 0.42);
+      box-shadow: 0 20px 42px -8px rgba(15, 23, 42, 0.42), 0 0 0 3px #e85f4b;
       transition-delay: 0s !important;
 
       .card-bg-image {

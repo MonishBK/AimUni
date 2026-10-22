@@ -26,7 +26,7 @@ export default function Hero() {
             </h1>
             
             <p className="lead mb-4">
-              Choosing where to study is a big decision. We make it feel possible — with expert guidance from your first question to your first day abroad.
+              Choosing where to study is a big decision. We make it feel possible with expert guidance from your first question to your first day abroad.
             </p>
             
             <div className="d-flex flex-column flex-sm-row gap-3 mb-4 mb-lg-5">
