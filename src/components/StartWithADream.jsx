@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import './scss/StartWithADream.scss';
-import StudentImagination1 from "../assets/images/student_imagination_1.jpeg"
-import StudentImagination from "../assets/images/student_imagination.jpeg"
+import StudentImagination1 from "../assets/images/student_imagination_1.jpeg";
 
 export default function StartWithADream() {
   return (
@@ -33,32 +32,14 @@ export default function StartWithADream() {
             </a>
           </div>
 
-          {/* Right Column: Cards with Images */}
-          <div className="col-lg-7">
-            <div className="row g-4 reveal-stagger flex-column flex-md-row">
-              
-              {/* Sage Green Card */}
-              <div className="col-12 col-md-6">
-                <div className="dream-card card-sage rounded-4 overflow-hidden d-flex align-items-center justify-content-center text-center">
-                  <img 
-                    src={StudentImagination1}
-                    alt="Student imagining university and travel possibilities" 
-                    className="dream-card-img"
-                  />
-                </div>
-              </div>
-
-              {/* Peach / Pink Card */}
-              <div className="col-12 col-md-6">
-                <div className="dream-card card-peach rounded-4 overflow-hidden d-flex align-items-center justify-content-center text-center">
-                  <img 
-                    src={StudentImagination}
-                    alt="Illustrated study abroad journey with books, travel and world landmarks" 
-                    className="dream-card-img"
-                  />
-                </div>
-              </div>
-
+          {/* Right Column: Single Image Showcase */}
+          <div className="col-lg-7 reveal-on-scroll">
+            <div className="dream-card card-sage rounded-4 overflow-hidden">
+              <img 
+                src={StudentImagination1}
+                alt="Student imagining university and travel possibilities" 
+                className="dream-card-img"
+              />
             </div>
           </div>
 

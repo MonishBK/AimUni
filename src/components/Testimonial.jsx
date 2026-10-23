@@ -113,7 +113,7 @@ export default function Testimonial() {
               </blockquote>
 
               {/* Student Tag / Subtitle */}
-              <span className="student-tag text-uppercase fw-bold">
+              <span className="student-tag fw-bold">
                 {current.student}
               </span>
 

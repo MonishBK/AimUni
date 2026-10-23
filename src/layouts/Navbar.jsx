@@ -29,14 +29,14 @@ export default function Navbar() {
   return (
     <>
       <div className="top-bar bg-dark text-white text-center py-2">
-        <span className="animuni-study fw-bold">AIMUNI STUDY ABROAD GUIDANCE</span>
+        <span className="animuni-study fw-bold">AimUni STUDY ABROAD GUIDANCE</span>
         <span className="mx-2 opacity-50">·</span>Personal support from your first question to your first day abroad.
       </div>
       
       <header className={`navbar sticky-top border-bottom ${scrolled ? 'navbar-scrolled' : ''}`}>
         <div className="container d-flex align-items-center justify-content-between">
           <a href="#" className="navbar-brand fw-bold text-dark fs-3 text-decoration-none">
-            <img src={Logo} alt="aimUni" width={150} height={48}/>
+            <img src={Logo} alt="AimUni" width={150} height={48}/>
           </a>
 
           {/* Desktop Nav */}

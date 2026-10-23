@@ -42,8 +42,8 @@ export default function ApplicationPlan() {
                 
                 {/* Top Bar inside Card */}
                 <div className="d-flex align-items-center justify-content-between border-bottom pb-2 pb-sm-3 mb-1">
-                  <span className="card-subhead fw-bold text-navy uppercase">
-                    AIMUNI / APPLICATION PLAN
+                  <span className="card-subhead fw-bold text-navy">
+                    AimUni / APPLICATION PLAN
                   </span>
                   <span className="step-tag fw-bold text-muted uppercase">
                     STEP BY STEP

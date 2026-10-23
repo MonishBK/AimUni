@@ -79,9 +79,11 @@
       font-family: 'Fraunces', Georgia, serif;
     }
 
-    .author-name {
+    .author-name,
+    .student-tag {
       font-size: 0.95rem;
       letter-spacing: -0.01em;
+      color: #1d2b44;
     }
   }
 }

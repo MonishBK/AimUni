@@ -20,7 +20,7 @@ const stepsData = [
     number: '02',
     icon: Search,
     title: 'Shape your shortlist',
-    desc: 'We match you with countries, universities and courses that make sense for your story — not just a search result.',
+    desc: 'We match you with countries, universities and courses that make sense for your story not just a search result.',
     hasArrow: true
   },
   {
