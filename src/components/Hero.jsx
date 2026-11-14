@@ -32,7 +32,7 @@ export default function Hero() {
             <div className="d-flex flex-column flex-sm-row gap-3 mb-4 mb-lg-5">
               <button 
                 type="button" 
-                onClick={() => openModal()}
+                onClick={() => openModal({ sourceTag: 'Hero - Start with a free consultation' })}
                 className="btn primary-button rounded-pill px-4 py-3 fw-bold d-inline-flex align-items-center justify-content-center gap-3 shadow-sm"
               >
                 Start with a free consultation <ArrowRight size={17} />

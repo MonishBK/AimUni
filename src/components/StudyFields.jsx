@@ -4,12 +4,12 @@ import './scss/StudyFields.scss';
 import { useConsultationModal } from '../context/useConsultationModal';
 
 const FIELD_TO_INTEREST = {
-  business: 'business',
-  computing: 'engineering',
-  engineering: 'engineering',
-  health: 'science',
+  business: 'mba',
+  computing: 'msc_computer_science',
+  engineering: 'msc_mechanical_engineering',
+  arts: 'not_sure',
+  law: 'law',
 };
-
 
 const studyFieldsData = [
   {
@@ -40,13 +40,22 @@ const studyFieldsData = [
     buttonText: 'Find engineering paths'
   },
   {
-    id: 'health',
-    label: 'Health & life sciences',
-    pathTag: 'RESEARCH & CARE',
-    badgeText: 'Clinical excellence',
-    title: 'Advance human health & global medicine.',
-    desc: 'Gain world-class scientific training and direct clinical pathway support in leading international healthcare systems.',
-    buttonText: 'Discover medical fields'
+    id: 'arts',
+    label: 'Art, Literature and Languages',
+    pathTag: 'CREATIVITY & CULTURE',
+    badgeText: 'Global perspectives',
+    title: 'Express ideas that shape society and culture.',
+    desc: 'Explore literature, visual arts, and languages at universities known for creative vitality, critical insight, and vibrant international communities.',
+    buttonText: 'Explore arts & languages'
+  },
+  {
+    id: 'law',
+    label: 'Law',
+    pathTag: 'JUSTICE & GLOBAL PRACTICE',
+    badgeText: 'International acclaim',
+    title: 'Master the systems that shape the modern world.',
+    desc: 'From corporate governance to international human rights, pursue prestigious law degrees with globally recognised qualification pathways.',
+    buttonText: 'Explore law programmes'
   }
 ];
 
@@ -125,7 +134,10 @@ export default function StudyFields() {
 
                 <button 
                   type="button" 
-                  onClick={() => openModal({ interest: FIELD_TO_INTEREST[activeTab.id] || 'not_sure' })}
+                  onClick={() => openModal({ 
+                    interest: FIELD_TO_INTEREST[activeTab.id] || 'not_sure',
+                    sourceTag: `Study Fields - ${activeTab.label}`
+                  })}
                   className="btn btn-light rounded-pill px-4 py-3 fw-bold text-dark d-inline-flex align-items-center gap-2 card-action-btn"
                 >
                   {activeTab.buttonText} <ArrowRight size={16} />
