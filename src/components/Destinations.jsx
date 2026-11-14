@@ -127,11 +127,11 @@ export default function Destinations() {
               key={idx}
               role="button"
               tabIndex={0}
-              onClick={() => openModal()}
+              onClick={() => openModal({ sourceTag: `Destinations Card - ${dest.name}` })}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  openModal();
+                  openModal({ sourceTag: `Destinations Card - ${dest.name}` });
                 }
               }}
               className={`destination-card ${dest.cardClass} rounded-4 text-white p-4 d-flex flex-column justify-content-between position-relative overflow-hidden`}
@@ -165,7 +165,7 @@ export default function Destinations() {
                   type="button" 
                   onClick={(e) => {
                     e.stopPropagation();
-                    openModal();
+                    openModal({ sourceTag: `Destinations Button - Explore ${dest.name}` });
                   }}
                   className="explore-btn btn p-0 text-white fw-bold d-inline-flex align-items-center gap-2"
                 >

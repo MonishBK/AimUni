@@ -10,6 +10,7 @@ const DEFAULT_FORM_DATA = {
   phone: '',
   interest: 'not_sure',
   studyLevel: 'undergraduate',
+  sourceTag: 'Direct (Website)',
 };
 
 const COUNTRY_CODES = [
@@ -537,8 +538,45 @@ const validatePhone = (phone, countryCode = '+91') => {
   return '';
 };
 
+const INTEREST_OPTIONS = [
+  { value: 'not_sure', label: 'Not sure yet' },
+  { value: 'mba', label: 'Master of Business Administration (MBA)' },
+  { value: 'msc_computer_science', label: 'MSc Computer Science' },
+  { value: 'msc_data_science', label: 'MSc Data Science' },
+  { value: 'law', label: 'Law' },
+  { value: 'msc_artificial_intelligence', label: 'MSc Artificial Intelligence' },
+  { value: 'msc_international_business', label: 'MSc International Business' },
+  { value: 'msc_supply_chain_management', label: 'MSc Supply Chain Management' },
+  { value: 'msc_business_analytics', label: 'MSc Business Analytics' },
+  { value: 'msc_finance', label: 'MSc Finance' },
+  { value: 'msc_project_management', label: 'MSc Project Management' },
+  { value: 'msc_mechanical_engineering', label: 'MSc Mechanical Engineering' },
+  { value: 'msc_cybersecurity', label: 'MSc Cybersecurity' },
+  { value: 'msc_logistics_transportation', label: 'MSc Logistics and Transportation Management' },
+  { value: 'msc_digital_marketing', label: 'MSc Digital Marketing' },
+  { value: 'msc_international_relations', label: 'MSc International Relations' },
+  { value: 'msc_renewable_energy', label: 'MSc Renewable Energy Engineering' },
+];
+
 const INTEREST_LABELS = {
   not_sure: 'Not sure yet',
+  mba: 'Master of Business Administration (MBA)',
+  msc_computer_science: 'MSc Computer Science',
+  msc_data_science: 'MSc Data Science',
+  law: 'Law',
+  msc_artificial_intelligence: 'MSc Artificial Intelligence',
+  msc_international_business: 'MSc International Business',
+  msc_supply_chain_management: 'MSc Supply Chain Management',
+  msc_business_analytics: 'MSc Business Analytics',
+  msc_finance: 'MSc Finance',
+  msc_project_management: 'MSc Project Management',
+  msc_mechanical_engineering: 'MSc Mechanical Engineering',
+  msc_cybersecurity: 'MSc Cybersecurity',
+  msc_logistics_transportation: 'MSc Logistics and Transportation Management',
+  msc_digital_marketing: 'MSc Digital Marketing',
+  msc_international_relations: 'MSc International Relations',
+  msc_renewable_energy: 'MSc Renewable Energy Engineering',
+  // Legacy aliases
   engineering: 'Engineering',
   business: 'Business',
   design: 'Design & Arts',
@@ -795,10 +833,12 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
     try {
       const cleanPhone = (formData.phone || '').trim().replace(/[\s\-().]/g, '');
       const dialCode = (formData.countryCode || '+91').split('-')[0];
+      const sourceTag = formData.sourceTag || initialData?.sourceTag || 'Direct (Website)';
       await sendConsultationLead({
         ...formData,
         countryCode: dialCode,
         phone: cleanPhone,
+        sourceTag,
       });
       setIsSubmitted(true);
     } catch (error) {
@@ -872,6 +912,7 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
 
             {/* Form */}
             <form onSubmit={handleSubmit} noValidate>
+              <input type="hidden" name="sourceTag" value={formData.sourceTag || ''} />
               {/* Name input */}
               <div className="mb-3">
                 <label htmlFor="name" className="form-label">
@@ -988,11 +1029,11 @@ const ConsultationModal = ({ isOpen = true, onClose, initialData = null }) => {
                     aria-invalid={touched.interest && !!errors.interest}
                     aria-describedby={touched.interest && errors.interest ? "interest-error" : undefined}
                   >
-                    <option value="not_sure">Not sure yet</option>
-                    <option value="engineering">Engineering</option>
-                    <option value="business">Business</option>
-                    <option value="design">Design & Arts</option>
-                    <option value="science">Sciences</option>
+                    {INTEREST_OPTIONS.map((item) => (
+                      <option key={item.value} value={item.value}>
+                        {item.label}
+                      </option>
+                    ))}
                   </select>
                   {touched.interest && errors.interest && (
                     <div className="field-error" id="interest-error" role="alert">

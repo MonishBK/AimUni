@@ -23,7 +23,7 @@ export default function Navbar() {
 
   const handleBookCall = () => {
     setMobileMenuOpen(false);
-    openModal();
+    openModal({ sourceTag: 'Mobile Nav - Book a free call' });
   };
 
   return (
@@ -51,7 +51,7 @@ export default function Navbar() {
           {/* Desktop Right Actions */}
           <div className="right-navbar d-none d-lg-flex align-items-center gap-3">
             <a href="mailto:infoaimuni@gmail.com" className="text-decoration-none fw-semibold small text-dark">Talk to an adviser</a>
-            <button type="button" className="btn primary-button rounded-pill px-3" onClick={() => openModal()}>Book a free call</button>
+            <button type="button" className="btn primary-button rounded-pill px-3" onClick={() => openModal({ sourceTag: 'Navbar - Book a free call' })}>Book a free call</button>
           </div>
 
           {/* Mobile Hamburger Toggle Button */}

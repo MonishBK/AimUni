@@ -26,7 +26,7 @@ export default function ApplicationPlan() {
 
             <button 
               type="button"
-              onClick={() => openModal()}
+              onClick={() => openModal({ sourceTag: 'Application Plan - Ask about your application' })}
               className="btn rounded-pill px-4 py-3 fw-bold d-inline-flex align-items-center gap-2 cta-btn"
             >
               Ask about your application <ArrowRight size={16} />

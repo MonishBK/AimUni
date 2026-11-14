@@ -48,7 +48,7 @@ export default function Footer() {
     <div className="col-lg-4 text-lg-end d-flex justify-content-lg-end align-items-end">
       <button 
         type="button"
-        onClick={() => openModal()}
+        onClick={() => openModal({ sourceTag: 'Footer - Book your free consultation' })}
         className="btn btn-danger rounded-pill px-4 py-3 fw-bold d-inline-flex align-items-center gap-2 consultation-btn"
       >
         Book your free consultation <ArrowRight size={17} />
